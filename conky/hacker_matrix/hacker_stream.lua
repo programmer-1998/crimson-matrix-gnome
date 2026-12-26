@@ -287,10 +287,23 @@ local function draw_column(state, cr, col)
 end
 
 local function render_mode(mode, win_x, win_y)
-    if conky_window == nil then return end
+    -- Window is not mapped yet on the first frames after login; bail out but
+    -- keep no half-built state, so the engine builds once the real size exists.
+    if conky_window == nil or conky_window.width == 0 or conky_window.height == 0 then
+        engines[mode] = nil
+        return
+    end
     local state = engines[mode]
+    -- Rebuild when the compositor hands us a different surface size than the
+    -- one the columns were laid out for (login resize, monitor change).
+    if state and (state.win_w ~= conky_window.width or state.win_h ~= conky_window.height) then
+        state = nil
+        engines[mode] = nil
+    end
     if not state then
         state = init_engine(mode, win_x, win_y)
+        state.win_w = conky_window.width
+        state.win_h = conky_window.height
     end
 
     local cs = cairo_xlib_surface_create(

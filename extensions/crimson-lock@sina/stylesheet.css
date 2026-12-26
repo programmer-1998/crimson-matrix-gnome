@@ -1,0 +1,33 @@
+/* Crimson Lock — matches the desktop Conky palette */
+
+.crimson-lock-overlay {
+  background-color: transparent;
+}
+
+.crimson-glyph {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: rgba(245, 37, 48, 0.8);
+}
+
+.crimson-lock-stats {
+  spacing: 46px;
+}
+
+.crimson-stat {
+  spacing: 2px;
+}
+
+.crimson-stat-cap {
+  font-family: "Bebas Neue", "Laconic", sans-serif;
+  font-size: 10pt;
+  color: rgba(242, 234, 234, 0.55);
+}
+
+.crimson-stat-val {
+  font-family: "Bebas Neue", "Laconic", sans-serif;
+  font-size: 22pt;
+  color: #e01b24;
+  text-shadow: 0 0 14px rgba(224, 27, 36, 0.45);
+}

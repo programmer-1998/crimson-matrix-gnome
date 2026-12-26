@@ -132,7 +132,7 @@ run_cmd mkdir -p "$HOME/Pictures"
 run_cmd cp "$REPO_DIR/wallpaper/wallpaper.png" "$WP_DEST"
 
 # 4. Custom fonts
-log "Installing custom Conky display fonts (Orore, Anurati, Sportrop, Laconic)..."
+log "Installing custom display fonts (Orore, Anurati, Sportrop, Laconic, Bebas Neue)..."
 run_cmd mkdir -p "$HOME/.local/share/fonts/crimson-matrix"
 run_cmd cp "$REPO_DIR"/fonts/* "$HOME/.local/share/fonts/crimson-matrix/"
 if [ "$SKIP_GDM" -eq 0 ]; then
@@ -240,6 +240,33 @@ if [ -d "$BMS_DIR" ]; then
 else
     warn "Blur my Shell extension not found at $BMS_DIR."
     warn "Install it via Extension Manager (https://extensions.gnome.org/extension/3193/blur-my-shell/), then re-run ./install.sh --skip-packages --skip-gdm"
+fi
+
+# 10b. Crimson Lock — Matrix rain + telemetry on the lock screen
+CL_SRC="$REPO_DIR/extensions/crimson-lock@sina"
+CL_DIR="$HOME/.local/share/gnome-shell/extensions/crimson-lock@sina"
+if [ -d "$CL_SRC" ]; then
+    log "Installing Crimson Lock lock-screen extension..."
+    run_cmd mkdir -p "$CL_DIR"
+    run_cmd cp "$CL_SRC/metadata.json" "$CL_SRC/extension.js" "$CL_SRC/stylesheet.css" "$CL_DIR/"
+    if [ "$DRY_RUN" -eq 0 ]; then
+        # GNOME only rescans the extensions directory at startup, so enable it
+        # through gsettings; it activates on the next login.
+        CUR=$(gsettings get org.gnome.shell enabled-extensions)
+        case "$CUR" in
+            *crimson-lock@sina*) : ;;
+            *)
+                python3 - "$CUR" <<'PYEOF'
+import ast, subprocess, sys
+cur = sys.argv[1]
+lst = ast.literal_eval(cur) if cur.strip().startswith('[') else []
+lst.append('crimson-lock@sina')
+subprocess.run(['gsettings', 'set', 'org.gnome.shell', 'enabled-extensions',
+                '[' + ', '.join("'%s'" % x for x in lst) + ']'], check=True)
+PYEOF
+                ;;
+        esac
+    fi
 fi
 
 # Optional Zorin Dash floating dock styling

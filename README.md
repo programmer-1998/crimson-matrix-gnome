@@ -27,9 +27,9 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 
 <br>
 
-<img src="assets/desktop-preview.png" alt="Crimson Matrix GNOME desktop preview with Ruby-Red Matrix rain, Conky HUD, frosted crimson Quick Settings, and Glass-Squircle-Red dock icons" width="100%">
+<img src="assets/desktop-preview.gif" alt="Crimson Matrix GNOME desktop preview with animated Ruby-Red Matrix rain, Conky HUD, frosted crimson Quick Settings, and Glass-Squircle-Red dock icons" width="100%">
 
-<sub>*Preview rendered directly from the bundled wallpaper, Lua/Cairo Matrix stream coordinates, Conky fonts, and scalable `Glass-Squircle-Red` SVG icons.*</sub>
+<sub>*Animated preview rendered directly from the bundled wallpaper, Lua/Cairo Matrix stream coordinates, Conky fonts, and scalable `Glass-Squircle-Red` SVG icons.*</sub>
 
 </div>
 
@@ -45,7 +45,8 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 | **Universal Icon Auto-Wrapper** | Never see a mismatched icon again. `scripts/wrap-missing-icons.py` scans every `.desktop` file on your machine (`apt`, Flatpak, Snap, AppImage), wraps any missing app's real icon into the exact dark glass squircle + crimson luminance ramp, and falls back to a sleek **monogram badge** or **blank glass squircle** if an app ships no icon at all. Includes an optional **systemd user watcher** to auto-style newly installed apps. |
 | **Frosted-Glass GTK3 & GTK4** | Ultra-translucent glass styling (`10%` window/view, `8%` sidebar, `15%` headerbar) for Nautilus, Settings, Terminal, and Libadwaita apps paired with `Blur my Shell`. |
 | **Crimson *Blur my Shell* Patch** | Version-agnostic `patch-bms-css.py` replaces GNOME's default `#3584e4` blue Quick Settings toggles and strips incompatible `-st-accent-*` declarations on GNOME 46, keeping Quick Settings, notifications, and app menus consistently crimson (`#e01b24`). |
-| **Clean Unblurred Lockscreen & GDM** | Patches `Blur my Shell`'s `lockscreen.js` to render your crisp, **unblurred** desktop wallpaper via `Background.BackgroundManager` (zero blur, zero extra widgets/animations on lockscreen) plus optional GDM login screen background configuration. |
+| **Clean Unblurred Lockscreen & GDM** | Patches `Blur my Shell`'s `lockscreen.js` to render your crisp, **unblurred** desktop wallpaper via `Background.BackgroundManager`, plus optional GDM login screen background configuration. |
+| **Crimson Lock Screen** | `crimson-lock@sina` brings the desktop look to the lock screen, where Conky cannot draw: **Matrix rain** in the same side corridors and a **CPU / RAM / disk / uptime** strip, built from St/Clutter actors inside the unlock dialog. The stock clock is restyled in **Orore** with a crimson glow and a glass password field. |
 | **One-Command Install & Rollback** | Idempotent `install.sh` with automatic backups, `--dry-run` preview, multi-distro package detection (`apt` / `dnf` / `pacman`), and clean `uninstall.sh`. |
 
 ---
@@ -59,7 +60,7 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 
 ### Clean Unblurred Lockscreen (`Super + L`)
 <p align="center">
-  <img src="assets/lockscreen-preview.png" alt="Clean unblurred cyber-red GNOME lockscreen preview" width="90%">
+  <img src="assets/lockscreen-preview.png" alt="Cyber-red GNOME lockscreen with unblurred wallpaper, Orore clock, Matrix rain and telemetry widgets" width="90%">
 </p>
 
 ---
@@ -277,7 +278,7 @@ wallpaper is unblurred.
 crimson-matrix-gnome/
 ├── assets/                          # README preview screenshots (desktop, icons, lockscreen)
 ├── wallpaper/                       # Public cyber-red wallpaper (wallpaper.png)
-├── fonts/                           # Required Conky HUD fonts (Orore, Anurati, Sportrop, Laconic)
+├── fonts/                           # Display fonts (Orore, Anurati, Sportrop, Laconic, Bebas Neue)
 ├── themes/Colloid-Red-Dark/         # GTK3/4 & GNOME Shell red theme + login background
 ├── icons/
 │   ├── Glass-Squircle-Red/          # 9,068 scalable SVG icons (unique SVGs + symlinks)
@@ -287,10 +288,14 @@ crimson-matrix-gnome/
 ├── conky/
 │   ├── hacker_matrix/               # 25 FPS Lua/Cairo Ruby-Red Matrix rain
 │   ├── widgets/                     # 6 Conky HUD configs (clock, weekday, cpu, disk, mem, procs)
+│   │   └── lua/cores.lua            # Builds the per-thread CPU grid for any core count
 │   ├── autostart/                   # Universal XDG autostart entry
 │   └── conky-startup.sh             # Ordered Z-stack launcher
+├── extensions/
+│   └── crimson-lock@sina/           # Matrix rain + telemetry on the GNOME lock screen
 ├── extensions-patches/
 │   ├── blur-my-shell/               # Version-agnostic CSS patcher + unblurred lockscreen.js
+│   ├── shell-theme/                 # Cyber-Red lock screen CSS (already applied to the theme)
 │   ├── user-theme/                  # metadata.json reference with unlock-dialog mode
 │   └── zorin-mode/                  # Zorin OS fallback theme reference
 ├── dconf/                           # Sanitized Blur my Shell & floating dock presets

@@ -1935,30 +1935,42 @@ StEntry StLabel.hint-text, .popup-menu .search-entry StLabel.hint-text {
   margin-left: 8px;
 }
 
-/* Screen Shield */
+/* Screen Shield — Cyber-Red lock screen */
 .unlock-dialog-clock {
-  color: white;
+  color: #f2eaea;
   font-weight: 300;
   text-align: center;
-  spacing: 24px;
-  padding-bottom: 2.5em;
+  spacing: 10px;
+  padding-bottom: 1.2em;
 }
 
 .unlock-dialog-clock-time {
-  font-size: 64pt;
-  padding-top: 42px;
+  font-family: "Orore", "Bebas Neue", sans-serif;
+  font-size: 96pt;
+  font-weight: normal;
+  color: #ffffff;
+  padding-top: 24px;
+  text-shadow: 0 0 22px rgba(224, 27, 36, 0.55);
   font-feature-settings: "tnum";
 }
 
 .unlock-dialog-clock-date {
-  font-size: 16pt;
+  /* Anurati has no digit glyphs, so the day number would vanish. */
+  font-family: "Bebas Neue", "Laconic", sans-serif;
+  font-size: 15pt;
   font-weight: normal;
+  color: #e01b24;
+  padding-top: 6px;
 }
 
 .unlock-dialog-clock-hint {
+  font-family: "Laconic", sans-serif;
+  font-size: 11pt;
   font-weight: normal;
-  padding-top: 48px;
+  color: rgba(242, 234, 234, 0.55);
+  padding-top: 28px;
 }
+
 
 .unlock-dialog-notifications-container {
   margin: 12px 0;
@@ -4961,4 +4973,68 @@ StButton.quick-toggle-arrow:checked:active,
 .bms-popup-background-light .quick-toggle:checked:focus,
 .bms-popup-background-transparent .quick-toggle:checked:focus {
     box-shadow: inset 0 0 0 2px rgba(224, 27, 36, 0.5) !important;
+}
+
+/* ---- Cyber-Red unlock prompt ---- */
+.unlock-dialog .modal-dialog-button-box {
+  spacing: 10px;
+}
+
+.unlock-dialog StEntry {
+  font-family: "Laconic", sans-serif;
+  font-size: 12pt;
+  color: #f2eaea;
+  background-color: rgba(18, 12, 14, 0.55);
+  border: 2px solid rgba(224, 27, 36, 0.45);
+  border-radius: 14px;
+  padding: 10px 16px;
+  caret-color: #e01b24;
+  selection-background-color: #e01b24;
+}
+
+.unlock-dialog StEntry:focus {
+  background-color: rgba(26, 16, 19, 0.72);
+  border: 2px solid #e01b24;
+  box-shadow: 0 0 16px 0 rgba(224, 27, 36, 0.40);
+}
+
+.unlock-dialog StEntry StLabel.hint-text {
+  color: rgba(242, 234, 234, 0.45);
+}
+
+.unlock-dialog .modal-dialog-button {
+  background-color: rgba(30, 18, 21, 0.60);
+  border: 1px solid rgba(224, 27, 36, 0.35);
+  border-radius: 12px;
+  color: #f2eaea;
+}
+
+.unlock-dialog .modal-dialog-button:hover,
+.unlock-dialog .modal-dialog-button:focus {
+  background-color: rgba(224, 27, 36, 0.28);
+  border: 1px solid #e01b24;
+}
+
+.unlock-dialog .modal-dialog-button:active {
+  background-color: rgba(192, 28, 40, 0.55);
+}
+
+.unlock-dialog .user-widget .user-widget-label {
+  font-family: "Laconic", sans-serif;
+  color: #f2eaea;
+  font-size: 13pt;
+}
+
+.unlock-dialog .user-icon {
+  border: 2px solid rgba(224, 27, 36, 0.55);
+  border-radius: 99px;
+}
+
+/* Keep the wallpaper readable: a soft vignette instead of a flat grey wash */
+#lockDialogGroup {
+  background-color: transparent;
+}
+
+.screen-shield-background {
+  background-color: transparent;
 }

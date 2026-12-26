@@ -22,6 +22,22 @@ if [ -f "$BMS_DIR/components/lockscreen.js.cmg-bak" ]; then
     mv "$BMS_DIR/components/lockscreen.js.cmg-bak" "$BMS_DIR/components/lockscreen.js"
 fi
 
+log "Removing Crimson Lock lock-screen extension..."
+rm -rf "$HOME/.local/share/gnome-shell/extensions/crimson-lock@sina"
+CUR=$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo "[]")
+case "$CUR" in
+    *crimson-lock@sina*)
+        python3 - "$CUR" <<'PYEOF' || true
+import ast, subprocess, sys
+cur = sys.argv[1]
+lst = ast.literal_eval(cur) if cur.strip().startswith('[') else []
+lst = [x for x in lst if x != 'crimson-lock@sina']
+subprocess.run(['gsettings', 'set', 'org.gnome.shell', 'enabled-extensions',
+                '[' + ', '.join("'%s'" % x for x in lst) + ']'], check=True)
+PYEOF
+        ;;
+esac
+
 log "Resetting GTK/GNOME theme keys to defaults..."
 gsettings reset org.gnome.desktop.interface gtk-theme || true
 gsettings reset org.gnome.desktop.interface icon-theme || true

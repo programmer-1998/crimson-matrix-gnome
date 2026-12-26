@@ -1,0 +1,13 @@
+{
+  "uuid": "crimson-lock@sina",
+  "name": "Crimson Lock",
+  "description": "Matrix rain and telemetry widgets on the GNOME lock screen, matching the Cyber-Red desktop.",
+  "shell-version": [
+    "46"
+  ],
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "version": 1
+}
