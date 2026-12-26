@@ -1,0 +1,22 @@
+/* Colloid Theme for GTK 3 */
+@import url("file://__HOME__/.themes/Colloid-Red-Dark/gtk-3.0/gtk.css");
+
+/* Ensure Desktop Icons NG (DING) desktop window and containers are 100% transparent */
+window.desktopwindow,
+window.desktopwindow.background,
+window.desktopwindow.background.csd,
+window.desktopwindow > widget,
+window.desktopwindow eventbox,
+window.desktopwindow fixed,
+.desktopwindow,
+.desktopwindow.background {
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    border: none;
+}
+
+.file-item-hover {
+    background-color: rgba(238, 238, 238, 0.2);
+}

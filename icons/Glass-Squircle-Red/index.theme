@@ -1,0 +1,13 @@
+[Icon Theme]
+Name=Glass-Squircle-Red
+Comment=Obsidian Dark Glass Squircle Icons with Crimson Neon Vector Glyphs (Scalable SVG)
+Inherits=Papirus-Dark,Tela-circle-red-dark,WhiteSur-red-dark,ZorinRed-Dark,Adwaita,hicolor
+Example=org.gnome.Terminal
+Directories=scalable/apps
+
+[scalable/apps]
+Size=128
+Context=Applications
+Type=Scalable
+MinSize=16
+MaxSize=512

@@ -1,0 +1,320 @@
+<div align="center">
+
+# 🩸 Crimson Matrix GNOME
+
+**A cyber-red hacker desktop rice for GNOME Shell 46+ (Ubuntu 24.04 & Zorin OS 18)**  
+Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Frosted-glass GTK3/4 translucency • Crimson-patched *Blur my Shell* • **9,000+ scalable `Glass-Squircle-Red` SVG icons** with automatic fallback wrapping for *every* app on your system.
+
+<p>
+  <a href="https://github.com/programmer-1998/crimson-matrix-gnome/stargazers"><img src="https://img.shields.io/github/stars/programmer-1998/crimson-matrix-gnome?style=for-the-badge&color=e01b24&labelColor=0d0d10" alt="GitHub Stars"></a>
+  <a href="https://github.com/programmer-1998/crimson-matrix-gnome/network/members"><img src="https://img.shields.io/github/forks/programmer-1998/crimson-matrix-gnome?style=for-the-badge&color=c01c28&labelColor=0d0d10" alt="GitHub Forks"></a>
+  <img src="https://img.shields.io/badge/GNOME-46%2B-e01b24?style=for-the-badge&logo=gnome&logoColor=white&labelColor=0d0d10" alt="GNOME 46+">
+  <img src="https://img.shields.io/badge/Icons-9%2C068%20SVGs-ff3b45?style=for-the-badge&labelColor=0d0d10" alt="9,068 SVG Icons">
+  <img src="https://img.shields.io/badge/Conky-Lua%20%2B%20Cairo%2025FPS-b8111b?style=for-the-badge&labelColor=0d0d10" alt="Conky Lua Cairo">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20GPL--3.0-8a0810?style=for-the-badge&labelColor=0d0d10" alt="License"></a>
+</p>
+
+<p>
+  <a href="#-features">Features</a> •
+  <a href="#-gallery">Gallery</a> •
+  <a href="#-requirements--supported-os">Requirements</a> •
+  <a href="#-quick-install">Quick Install</a> •
+  <a href="#-universal-icon-auto-wrapper">Icon Auto-Wrapper</a> •
+  <a href="#-ai-agent-setup">AI Agent Setup</a> •
+  <a href="#-customization">Customization</a> •
+  <a href="#-troubleshooting">Troubleshooting</a>
+</p>
+
+<br>
+
+<img src="assets/desktop-preview.png" alt="Crimson Matrix GNOME desktop preview with Ruby-Red Matrix rain, Conky HUD, frosted crimson Quick Settings, and Glass-Squircle-Red dock icons" width="100%">
+
+<sub>*Preview rendered directly from the bundled wallpaper, Lua/Cairo Matrix stream coordinates, Conky fonts, and scalable `Glass-Squircle-Red` SVG icons.*</sub>
+
+</div>
+
+---
+
+## ✨ Features
+
+| Component | What You Get |
+| :--- | :--- |
+| **Live Matrix Code Rain** | Custom **25 FPS Lua/Cairo Conky animation** (`hacker_stream.lua`) rendering staggered vertical columns of developer tokens (`0`, `1`, `</>`, `0x`, `{}`, `git`, `sudo`, `const`, `async`, `fn()`) with glowing crimson heads, ruby fade trails, and a smart **exclusion zone** so text never collides with your wallpaper focal graphics. |
+| **Conky System HUD** | 6 unified desktop widgets (`clock_date`, `weekday`, `cpu4cores`, `disk`, `mem`, `procs`) styled with **Orore**, **Anurati**, **Sportrop**, and **Laconic** fonts over a clean `own_window_type = 'desktop'` stack that launches cleanly underneath the Matrix layer. |
+| **9,068 Scalable SVG Icons** | Brand-new **`Glass-Squircle-Red`** vector icon pack combining hand-crafted core desktop glyphs (Files, Terminal, Settings, Text Editor, Monitor, Software, Docker), **1,323+ stripped & luminance-mapped** Linux app SVGs (`Tela-circle` origin + 4,366 freedesktop/Flatpak/Snap symlinks), and **3,379+ developer & brand marks** (`Simple Icons` CC0) — all inside a uniform obsidian smoked-glass squircle frame (**~23 MB**, razor-sharp at 1080p–4K). |
+| **Universal Icon Auto-Wrapper** | Never see a mismatched icon again. `scripts/wrap-missing-icons.py` scans every `.desktop` file on your machine (`apt`, Flatpak, Snap, AppImage), wraps any missing app's real icon into the exact dark glass squircle + crimson luminance ramp, and falls back to a sleek **monogram badge** or **blank glass squircle** if an app ships no icon at all. Includes an optional **systemd user watcher** to auto-style newly installed apps. |
+| **Frosted-Glass GTK3 & GTK4** | Ultra-translucent glass styling (`10%` window/view, `8%` sidebar, `15%` headerbar) for Nautilus, Settings, Terminal, and Libadwaita apps paired with `Blur my Shell`. |
+| **Crimson *Blur my Shell* Patch** | Version-agnostic `patch-bms-css.py` replaces GNOME's default `#3584e4` blue Quick Settings toggles and strips incompatible `-st-accent-*` declarations on GNOME 46, keeping Quick Settings, notifications, and app menus consistently crimson (`#e01b24`). |
+| **Clean Unblurred Lockscreen & GDM** | Patches `Blur my Shell`'s `lockscreen.js` to render your crisp, **unblurred** desktop wallpaper via `Background.BackgroundManager` (zero blur, zero extra widgets/animations on lockscreen) plus optional GDM login screen background configuration. |
+| **One-Command Install & Rollback** | Idempotent `install.sh` with automatic backups, `--dry-run` preview, multi-distro package detection (`apt` / `dnf` / `pacman`), and clean `uninstall.sh`. |
+
+---
+
+## 🖼️ Gallery
+
+### Glass-Squircle-Red Icon Pack (`9,068` Scalable SVGs)
+<p align="center">
+  <img src="assets/icons-showcase.png" alt="Glass-Squircle-Red scalable SVG icon showcase featuring Files, Terminal, Settings, VS Code, Cursor, Zed, Firefox, Chrome, Brave, Discord, Telegram, Spotify, Steam, VLC, Blender, GIMP, Inkscape, OBS, Wireshark, Obsidian, Postman, Figma, Bitwarden, PyCharm, Tailscale, and Ollama" width="100%">
+</p>
+
+### Clean Unblurred Lockscreen (`Super + L`)
+<p align="center">
+  <img src="assets/lockscreen-preview.png" alt="Clean unblurred cyber-red GNOME lockscreen preview" width="90%">
+</p>
+
+---
+
+## 📋 Requirements & Supported OS
+
+### Operating Systems
+| OS / Distro | Support Status | Notes |
+| :--- | :--- | :--- |
+| **Zorin OS 18** (Ubuntu 24.04 Noble) | ✅ **Fully Tested** | Includes `zorin-dash` translucent dock preset & `ZorinRed-Dark` fallback mode |
+| **Ubuntu 24.04 LTS** | ✅ **Supported** | Same GNOME Shell 46 stack; works with Dash to Dock / Ubuntu Dock |
+| **Pop!_OS / Debian / Linux Mint (GNOME)** | ⚠️ **Compatible** | Use `--skip-gdm` if not using `gdm3` |
+| **Fedora 40+ / Arch Linux (GNOME)** | ⚠️ **Experimental** | `install.sh` supports `dnf` & `pacman`; on **GNOME 47+**, `patch-bms-css.py` automatically preserves `-st-accent-*` variables |
+
+### Required Tools & GNOME Extensions
+- **Desktop Environment:** GNOME Shell **46+** (Wayland or X11) — recommended resolution **1920×1080** (coordinates customizable for 1440p/4K)
+- **System Packages** *(auto-installed by `install.sh`)*:
+  - `conky-all` (compiled with **Lua** & **Cairo** support)
+  - `fonts-jetbrains-mono` and `fonts-inter`
+  - `dconf-cli` & `gtk-update-icon-cache`
+  - `python3-pil`, `python3-numpy`, `librsvg2-bin` *(for the icon auto-wrapper)*
+  - `lm-sensors` *(for CPU/core temperatures in `cpu4cores.conkyrc`)*
+- **GNOME Shell Extensions** *(install via [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) or browser)*:
+  - **[User Themes](https://extensions.gnome.org/extension/19/user-theme/)** (`user-theme@gnome-shell-extensions.gcampax.github.com`)
+  - **[Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/)** (`blur-my-shell@aunetx`)
+
+---
+
+## 🚀 Quick Install
+
+1. **Install the two GNOME extensions first** (`User Themes` and `Blur my Shell`) via Extension Manager or GNOME Extensions.
+2. **Clone and run the installer:**
+   ```bash
+   git clone https://github.com/programmer-1998/crimson-matrix-gnome.git
+   cd crimson-matrix-gnome
+   chmod +x install.sh uninstall.sh
+   ./install.sh
+   ```
+3. **Log out and back in once** so GTK3/4 translucency, GNOME Shell CSS, custom fonts, and Conky autostart settle cleanly.
+
+### Installer Flags
+| Flag | Description |
+| :--- | :--- |
+| `--dry-run` | Preview every action without modifying your system |
+| `--skip-packages` | Skip installing system packages (`apt` / `dnf` / `pacman`) |
+| `--skip-gdm` | Skip `sudo` GDM login wallpaper, system-wide font copy, and `zorin.json` edits |
+| `--blank-fallback` | Use a clean **blank smoked-glass squircle** instead of crimson monograms for apps with no icon file |
+| `--watch-icons` | Enable a `systemd --user` watcher so newly installed apps automatically receive `Glass-Squircle-Red` icons |
+| `-h`, `--help` | Show CLI usage help |
+
+**Recommended full experience with automatic icon watcher:**
+```bash
+./install.sh --watch-icons
+```
+
+---
+
+## 🧩 Universal Icon Auto-Wrapper
+
+Have niche apps, local AppImages, custom scripts, or extra Flatpak/Snap packages installed? **`scripts/wrap-missing-icons.py`** ensures **zero mismatched or missing icons**:
+
+1. Scans all visible `.desktop` files in:
+   - `/usr/share/applications` & `/usr/local/share/applications`
+   - `~/.local/share/applications`
+   - Flatpak (system & user exports) & Snap desktop directories
+2. For any app whose `Icon=` isn't already among the **9,068** SVGs in `Glass-Squircle-Red`:
+   - Finds its real icon (`hicolor`, `Papirus`, `Adwaita`, `pixmaps`, or absolute path).
+   - Tight-crops, maps luminance + saturation onto the 6-stop **obsidian-to-neon-crimson ramp**, and embeds it inside the exact `Glass-Squircle-Red` vector glass squircle frame.
+3. If an app has **no icon file at all**:
+   - `--fallback monogram` *(default)* generates a crisp crimson 1–2 letter monogram inside the glass squircle.
+   - `--fallback blank` uses the empty obsidian smoked-glass squircle (`icons/templates/glass-squircle-empty.svg`).
+
+```bash
+# Preview missing apps on your machine
+python3 scripts/wrap-missing-icons.py --dry-run
+
+# Wrap missing apps using their real icons (monogram fallback if none exists)
+python3 scripts/wrap-missing-icons.py --rewrite-desktop
+
+# Wrap missing apps (empty glass squircle fallback if none exists)
+python3 scripts/wrap-missing-icons.py --fallback blank --rewrite-desktop
+
+# Auto-run whenever you install a new app (systemd user path unit)
+python3 scripts/wrap-missing-icons.py --install-watcher
+```
+
+---
+
+## 🛠️ Manual Installation
+
+Prefer doing everything step by step?
+
+<details>
+<summary><b>Click to expand manual setup steps</b></summary>
+
+1. **Install dependencies (Ubuntu / Debian / Zorin):**
+   ```bash
+   sudo apt update
+   sudo apt install -y conky-all fonts-jetbrains-mono fonts-inter dconf-cli \
+       gnome-shell-extensions python3-pil python3-numpy librsvg2-bin lm-sensors gtk-update-icon-cache
+   ```
+2. **Copy wallpaper & fonts:**
+   ```bash
+   cp wallpaper/wallpaper.png "$HOME/Pictures/crimson-matrix-wallpaper.png"
+   mkdir -p "$HOME/.local/share/fonts/crimson-matrix"
+   cp fonts/* "$HOME/.local/share/fonts/crimson-matrix/"
+   fc-cache -fv "$HOME/.local/share/fonts"
+   ```
+3. **Copy theme, icons, and cursors:**
+   ```bash
+   mkdir -p "$HOME/.themes" "$HOME/.local/share/icons" "$HOME/.icons"
+   cp -a themes/Colloid-Red-Dark "$HOME/.themes/"
+   cp -a icons/Glass-Squircle-Red "$HOME/.local/share/icons/"
+   cp -a icons/Layan-white-cursors "$HOME/.icons/"
+   python3 scripts/wrap-missing-icons.py --rewrite-desktop
+   gtk-update-icon-cache -f -t "$HOME/.local/share/icons/Glass-Squircle-Red"
+   ```
+4. **Install GTK3/GTK4 glass CSS:**
+   ```bash
+   mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
+   sed "s|__HOME__|$HOME|g" gtk-config/gtk-3.0/gtk.css > "$HOME/.config/gtk-3.0/gtk.css"
+   cp gtk-config/gtk-4.0/gtk.css "$HOME/.config/gtk-4.0/gtk.css"
+   ```
+5. **Install Conky HUD & Matrix rain:**
+   ```bash
+   mkdir -p "$HOME/.conky/widgets" "$HOME/.config/conky/hacker_matrix" "$HOME/.config/autostart"
+   cp conky/widgets/*.conkyrc "$HOME/.conky/widgets/"
+   cp conky/hacker_matrix/hacker_stream.lua "$HOME/.config/conky/hacker_matrix/"
+   sed "s|__HOME__|$HOME|g" conky/hacker_matrix/conky.conf > "$HOME/.config/conky/hacker_matrix/conky.conf"
+   cp conky/conky-startup.sh "$HOME/.conky/conky-startup.sh" && chmod +x "$HOME/.conky/conky-startup.sh"
+   sed "s|__HOME__|$HOME|g" conky/autostart/conky.desktop > "$HOME/.config/autostart/conky.desktop"
+   ```
+6. **Apply GNOME settings & Blur my Shell patches:**
+   ```bash
+   gsettings set org.gnome.desktop.interface gtk-theme 'Colloid-Red-Dark'
+   gsettings set org.gnome.desktop.interface icon-theme 'Glass-Squircle-Red'
+   gsettings set org.gnome.desktop.interface cursor-theme 'Layan-white-cursors'
+   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+   gsettings set org.gnome.desktop.interface font-name 'Inter 10'
+   gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 10'
+   gsettings set org.gnome.desktop.background picture-uri "file://$HOME/Pictures/crimson-matrix-wallpaper.png"
+   gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/Pictures/crimson-matrix-wallpaper.png"
+   gsettings set org.gnome.desktop.screensaver picture-uri "file://$HOME/Pictures/crimson-matrix-wallpaper.png"
+   gsettings set org.gnome.shell.extensions.user-theme name 'Colloid-Red-Dark'
+
+   dconf load /org/gnome/shell/extensions/blur-my-shell/ < dconf/blur-my-shell.dconf
+   python3 extensions-patches/blur-my-shell/patch-bms-css.py
+   cp extensions-patches/blur-my-shell/lockscreen.js \
+      "$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/lockscreen.js"
+   ```
+7. **Start Conky now:**
+   ```bash
+   CONKY_SKIP_DELAY=1 nohup sh "$HOME/.conky/conky-startup.sh" >/dev/null 2>&1 &
+   ```
+</details>
+
+---
+
+## 🤖 AI Agent Setup
+
+Using **Antigravity**, **Claude Code**, **Cursor**, **Aider**, or **GitHub Copilot**? Just paste this prompt:
+
+```text
+Clone https://github.com/programmer-1998/crimson-matrix-gnome, inspect README.md
+and install.sh, run `./install.sh --dry-run` first to verify my OS/GNOME version
+and extensions, then apply the full setup (with `--watch-icons` so any extra apps
+on my system get Glass-Squircle-Red icons automatically). Start Conky and verify
+that all 7 Conky processes run, Quick Settings toggles are red, and the lockscreen
+wallpaper is unblurred.
+```
+
+---
+
+## 🎨 Customization
+
+- **Change the Matrix rain exclusion zone or colors:** Edit `~/.config/conky/hacker_matrix/hacker_stream.lua` (`EXCLUDE_X0`, `EXCLUDE_X1`, `EXCLUDE_Y0`, `EXCLUDE_Y1`, `COL_RUBY_1..4`, `SYMBOLS`, `KEYWORDS`).
+- **Adjust 1440p / 4K layouts:** Update `minimum_width`/`minimum_height` in `~/.config/conky/hacker_matrix/conky.conf`, column `x`/`y0`/`y1` in `hacker_stream.lua`, and `gap_x`/`gap_y` in `~/.conky/widgets/*.conkyrc`.
+- **Tune frosted glass opacity:** Edit `@define-color window_bg_color`, `sidebar_bg_color`, and `headerbar_bg_color` inside `~/.config/gtk-4.0/gtk.css` (default: `0.10` / `0.08` / `0.15`).
+- **Swap the wallpaper:** Replace `~/Pictures/crimson-matrix-wallpaper.png` and `~/.themes/Colloid-Red-Dark/gnome-shell/assets/login-background.png`, then update `gsettings` and GDM if enabled.
+
+---
+
+## 🩺 Troubleshooting
+
+- **Quick Settings turned blue after a GNOME extension update:**  
+  `Blur my Shell` auto-updates overwrite its `stylesheet.css`. Re-run:
+  ```bash
+  python3 extensions-patches/blur-my-shell/patch-bms-css.py
+  gnome-extensions disable blur-my-shell@aunetx && sleep 1 && gnome-extensions enable blur-my-shell@aunetx
+  ```
+- **Lockscreen turned blurred again after an update:**  
+  Copy `extensions-patches/blur-my-shell/lockscreen.js` back into `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/` and reload the extension.
+- **Matrix animation disappears after login:**  
+  Make sure there are no duplicate Conky autostart files in `~/.config/autostart/` and that `~/.conky/conky-startup.sh` launches `hacker_matrix` first. Check active processes:
+  ```bash
+  ps aux | grep "[c]onky -c"
+  ```
+  You should see **7 processes** (`conky.conf` + 6 widgets).
+- **One specific app still shows an old icon:**  
+  Some `.desktop` entries hardcode `Icon=/usr/share/pixmaps/app.png` instead of a theme icon name. Run:
+  ```bash
+  python3 scripts/wrap-missing-icons.py --rewrite-desktop
+  ```
+  then log out and back in.
+- **Uninstall completely:**
+  ```bash
+  ./uninstall.sh
+  ```
+
+---
+
+## 📂 Repository Structure
+
+```text
+crimson-matrix-gnome/
+├── assets/                          # README preview screenshots (desktop, icons, lockscreen)
+├── wallpaper/                       # Public cyber-red wallpaper (wallpaper.png)
+├── fonts/                           # Required Conky HUD fonts (Orore, Anurati, Sportrop, Laconic)
+├── themes/Colloid-Red-Dark/         # GTK3/4 & GNOME Shell red theme + login background
+├── icons/
+│   ├── Glass-Squircle-Red/          # 9,068 scalable SVG icons (unique SVGs + symlinks)
+│   ├── Layan-white-cursors/         # Crisp white cursor theme
+│   └── templates/                   # Blank smoked-glass squircle SVG template
+├── gtk-config/                      # Frosted-glass gtk-3.0 & gtk-4.0 CSS overrides
+├── conky/
+│   ├── hacker_matrix/               # 25 FPS Lua/Cairo Ruby-Red Matrix rain
+│   ├── widgets/                     # 6 Conky HUD configs (clock, weekday, cpu, disk, mem, procs)
+│   ├── autostart/                   # Universal XDG autostart entry
+│   └── conky-startup.sh             # Ordered Z-stack launcher
+├── extensions-patches/
+│   ├── blur-my-shell/               # Version-agnostic CSS patcher + unblurred lockscreen.js
+│   ├── user-theme/                  # metadata.json reference with unlock-dialog mode
+│   └── zorin-mode/                  # Zorin OS fallback theme reference
+├── dconf/                           # Sanitized Blur my Shell & floating dock presets
+├── scripts/
+│   └── wrap-missing-icons.py        # Universal Glass-Squircle-Red icon auto-wrapper & watcher
+├── install.sh                       # One-command installer with backups & dry-run
+├── uninstall.sh                     # Clean uninstaller & backup restorer
+├── CREDITS.md                       # Upstream attributions & third-party licenses
+├── CONTRIBUTING.md                  # Contribution guide
+└── LICENSE                          # MIT License (original assets & scripts)
+```
+
+---
+
+## 🤝 Credits & License
+
+Original scripts, Lua/Cairo Matrix engine, `Glass-Squircle-Red` wrapper, CSS overrides, wallpaper, and documentation are licensed under the **[MIT License](LICENSE)**.  
+Third-party base themes, vector glyphs, cursors, and fonts keep their upstream licenses — see **[CREDITS.md](CREDITS.md)**.
+
+<div align="center">
+
+<br>
+
+**If this rice upgraded your Linux desktop, drop a ⭐ on the repo!**  
+<sub>Keywords: `gnome-rice` • `zorin-os` • `ubuntu-24-04` • `cyberpunk-desktop` • `conky-theme` • `lua-cairo` • `matrix-rain` • `glassmorphism` • `icon-theme` • `svg-icons` • `blur-my-shell` • `dark-red-theme` • `unixporn`</sub>
+
+</div>

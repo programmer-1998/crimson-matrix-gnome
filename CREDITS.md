@@ -1,0 +1,17 @@
+# Credits & Third-Party Licenses
+
+`crimson-matrix-gnome` builds on the incredible work of the open-source Linux ricing community. Original scripts, `hacker_stream.lua`, `wrap-missing-icons.py`, `patch-bms-css.py`, `install.sh`, `uninstall.sh`, CSS tweaks, and documentation are released under the **MIT License**.
+
+| Component | Upstream Project / Author | License |
+| :--- | :--- | :--- |
+| **Colloid-Red-Dark** (base GTK & GNOME Shell theme) | [vinceliuice/Colloid-gtk-theme](https://github.com/vinceliuice/Colloid-gtk-theme) | GPL-3.0 |
+| **Layan-white-cursors** | [vinceliuice/Layan-cursors](https://github.com/vinceliuice/Layan-cursors) | GPL-3.0 |
+| **Glass-Squircle-Red** (brand vector glyphs) | [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | CC0-1.0 |
+| **Glass-Squircle-Red** (Linux app vector glyphs & aliases) | [vinceliuice/Tela-circle-icon-theme](https://github.com/vinceliuice/Tela-circle-icon-theme) | GPL-3.0 |
+| **Blur my Shell** (base extension & lockscreen/stylesheet hooks) | [aunetx/blur-my-shell](https://github.com/aunetx/blur-my-shell) | GPL-3.0 |
+| **Conky HUD widgets** (original clock & telemetry inspiration) | Jesse Avalos / Eye Candy Linux | Community |
+| **JetBrains Mono & Inter** (system & terminal fonts) | JetBrains / Rasmus Andersson | SIL OFL-1.1 |
+| **Display Fonts** (`Orore`, `Anurati`, `Sportrop`, `Laconic`) | Respective font designers (included for personal desktop HUD use) | Freeware / Personal Use |
+| **Wallpaper** (`wallpaper/wallpaper.png`) | Custom cyber-red artwork created for this repository | MIT / Free to use |
+
+If you are an upstream author and have any attribution adjustment or removal request, please open an issue.

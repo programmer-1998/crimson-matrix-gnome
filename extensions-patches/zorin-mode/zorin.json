@@ -1,0 +1,12 @@
+{
+    "parentMode": "user",
+    "stylesheetName": "gnome-shell.css",
+    "themeResourceName": "theme/ZorinRed-Dark/gnome-shell-theme.gresource",
+    "enabledExtensions": [
+        "drive-menu@gnome-shell-extensions.gcampax.github.com",
+        "user-theme@gnome-shell-extensions.gcampax.github.com",
+        "zorin-appindicator@zorinos.com",
+        "zorin-printers@zorinos.com",
+        "x11gestures@joseexposito.github.io"
+    ]
+}

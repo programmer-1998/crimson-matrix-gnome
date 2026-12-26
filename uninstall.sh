@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Crimson Matrix GNOME — Clean Uninstaller
+set -euo pipefail
+
+log() { printf "\033[1;31m[crimson-matrix]\033[0m %s\n" "$1"; }
+
+log "Stopping Conky widgets & Matrix rain..."
+killall -q conky 2>/dev/null || true
+rm -f "$HOME/.config/autostart/conky.desktop"
+
+log "Disabling icon auto-wrapper watcher (if installed)..."
+systemctl --user disable --now crimson-icon-wrapper.path 2>/dev/null || true
+rm -f "$HOME/.config/systemd/user/crimson-icon-wrapper.path" "$HOME/.config/systemd/user/crimson-icon-wrapper.service"
+systemctl --user daemon-reload 2>/dev/null || true
+
+log "Restoring Blur my Shell backups (if present)..."
+BMS_DIR="$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx"
+if [ -f "$BMS_DIR/stylesheet.css.cmg-bak" ]; then
+    mv "$BMS_DIR/stylesheet.css.cmg-bak" "$BMS_DIR/stylesheet.css"
+fi
+if [ -f "$BMS_DIR/components/lockscreen.js.cmg-bak" ]; then
+    mv "$BMS_DIR/components/lockscreen.js.cmg-bak" "$BMS_DIR/components/lockscreen.js"
+fi
+
+log "Resetting GTK/GNOME theme keys to defaults..."
+gsettings reset org.gnome.desktop.interface gtk-theme || true
+gsettings reset org.gnome.desktop.interface icon-theme || true
+gsettings reset org.gnome.desktop.interface cursor-theme || true
+if gsettings list-schemas | grep -q org.gnome.shell.extensions.user-theme; then
+    gsettings reset org.gnome.shell.extensions.user-theme name || true
+fi
+
+# Restore most recent config backup if available
+LATEST_BAK="$(ls -1dt "$HOME"/.config/crimson-matrix-backup-* 2>/dev/null | head -n 1 || true)"
+if [ -n "$LATEST_BAK" ]; then
+    log "Restoring backed up GTK/Conky configs from $LATEST_BAK..."
+    cp -a "$LATEST_BAK"/. "$HOME/"
+else
+    rm -f "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+fi
+
+log "Removing installed theme, icon pack, cursors, fonts, and Conky files..."
+rm -rf "$HOME/.themes/Colloid-Red-Dark" \
+       "$HOME/.local/share/icons/Glass-Squircle-Red" \
+       "$HOME/.icons/Layan-white-cursors" \
+       "$HOME/.local/share/fonts/crimson-matrix" \
+       "$HOME/.config/conky/hacker_matrix" \
+       "$HOME/.conky/widgets" \
+       "$HOME/.conky/conky-startup.sh" \
+       "$HOME/Pictures/crimson-matrix-wallpaper.png"
+
+fc-cache -fv "$HOME/.local/share/fonts" >/dev/null 2>&1 || true
+
+log "Done! Optionally restore /etc/gdm3/greeter.dconf-defaults.cmg-bak and /usr/share/gnome-shell/modes/zorin.json.cmg-bak with sudo if modified."

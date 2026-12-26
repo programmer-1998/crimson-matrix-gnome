@@ -1,0 +1,37 @@
+conky.config = {
+use_xft = true,
+font = '123:size=8',
+xftalpha = 0.1,
+update_interval = 1,
+total_run_times = 0,
+own_window = true,
+own_window_type = 'desktop',
+own_window_transparent = true,
+own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+own_window_colour = '000000',
+own_window_argb_visual = true,
+own_window_argb_value = 0,
+double_buffer = true,
+--minimum_size 250 5
+--maximum_width 500
+draw_shades = false,
+draw_outline = false,
+draw_borders = false,
+draw_graph_borders = false,
+default_color = 'white',
+default_shade_color = 'red',
+default_outline_color = 'red',
+alignment = 'top_left',
+gap_x = 220,
+gap_y = 150,
+no_buffers = true,
+uppercase = false,
+cpu_avg_samples = 2,
+net_avg_samples = 1,
+override_utf8_locale = true,
+use_spacer = 'yes',
+minimum_width = 500, minimum_height = 500,
+};
+conky.text = [[
+${voffset 10}${color EAEAEA}${font Orore:pixelsize=80}${time %H:%M}${font}${voffset -33}${offset 10}${color FF0000}${font Orore:pixelsize=40}${time %d}${color FF0000}${font Anurati:pixelsize=20}${exec date +%B | tr '[:lower:]' '[:upper:]'}
+]];

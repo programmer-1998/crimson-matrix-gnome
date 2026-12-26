@@ -1,0 +1,119 @@
+/* Ensure Desktop Icons NG (DING) desktop window and all children are 100% transparent */
+window.desktopwindow,
+window.desktopwindow *,
+.desktopwindow,
+.desktopwindow *,
+#desktopwindow,
+#desktopwindow * {
+    background-color: transparent;
+    background: transparent;
+}
+
+/* Colloid Red accents */
+@define-color accent_color #ed333b;
+@define-color accent_bg_color #ed333b;
+@define-color accent_fg_color #ffffff;
+
+/* Libadwaita color variables with ultra-high translucency (10% window/view, 8% sidebar, 15% headerbar) for frosted blur */
+@define-color window_bg_color rgba(0, 0, 0, 0.10);
+@define-color window_fg_color #FFFFFF;
+@define-color view_bg_color rgba(0, 0, 0, 0.10);
+@define-color view_fg_color #FFFFFF;
+@define-color headerbar_bg_color rgba(0, 0, 0, 0.15);
+@define-color headerbar_fg_color #FFFFFF;
+@define-color headerbar_border_color rgba(255, 255, 255, 0.08);
+@define-color headerbar_backdrop_color rgba(0, 0, 0, 0.15);
+@define-color sidebar_bg_color rgba(5, 5, 5, 0.08);
+@define-color sidebar_fg_color #FFFFFF;
+@define-color sidebar_backdrop_color rgba(5, 5, 5, 0.08);
+@define-color sidebar_border_color rgba(255, 255, 255, 0.06);
+@define-color secondary_sidebar_bg_color rgba(5, 5, 5, 0.08);
+@define-color popover_bg_color #0a0a0a;
+@define-color popover_fg_color #FFFFFF;
+@define-color dialog_bg_color rgba(15, 15, 15, 0.90);
+@define-color dialog_fg_color #FFFFFF;
+@define-color card_bg_color rgba(255, 255, 255, 0.04);
+@define-color thumbnail_bg_color transparent;
+
+/* Nautilus & GTK4 Window Frosted Translucency (10% opacity / 90% translucency) */
+window.background,
+window.background.csd,
+window.background.csd.unified {
+    background-color: rgba(0, 0, 0, 0.10);
+}
+
+/* Inner containers transparent so the frosted background shows through */
+window.background overlay-split-view,
+window.background overlay-split-view > *,
+window.background split-view,
+window.background split-view > *,
+window.background toolbarview,
+window.background toolbarview > *,
+window.background adw-toolbar-view,
+window.background adw-toolbar-view > *,
+window.background .view,
+window.background .view > *,
+window.background scrolledwindow,
+window.background scrolledwindow > viewport,
+window.background viewport,
+window.background listview,
+window.background gridview,
+window.background columnview,
+window.background columnview > listview,
+window.background tabview,
+window.background tabview > *,
+window.background toast-overlay,
+window.background placesview,
+window.background placesview list,
+window.background placessidebar,
+window.background stack,
+window.background adwviewstack,
+window.background .content-pane,
+window.background .sidebar-pane,
+window.background list:not(.boxed-list):not(.content):not(.navigation-sidebar) {
+    background-color: transparent;
+    background: transparent;
+}
+
+/* Sidebar styling: frosted dark tint (8% opacity / 92% translucency) */
+window.background .navigation-sidebar,
+window.background .sidebar,
+window.background overlay-split-view > :first-child {
+    background-color: rgba(5, 5, 5, 0.08);
+}
+
+/* Headerbar / Topbar (15% opacity / 85% translucency) */
+window.background headerbar,
+window.background headerbar.titlebar,
+window.background toolbarview > .top-bar {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Pathbar pills */
+window.background .path-bar,
+window.background .path-buttons-box {
+    background-color: transparent;
+}
+
+/* Ensure text, labels, and icons are 100% sharp and white with subtle shadow for bright backgrounds */
+window.background label,
+window.background image,
+window.background .title,
+window.background .subtitle,
+window.background cell,
+window.background row {
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Hover and selection states */
+window.background row:hover,
+window.background gridview > child:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+window.background row:selected,
+window.background gridview > child:selected {
+    background-color: rgba(237, 51, 59, 0.35);
+}
