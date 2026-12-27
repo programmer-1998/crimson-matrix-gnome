@@ -54,7 +54,7 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 
 ---
 
-## 🖼️ Gallery
+## 📸 Gallery
 
 ### Glass-Squircle-Red Icon Pack (`9,100+` Scalable SVGs)
 <p align="center">
