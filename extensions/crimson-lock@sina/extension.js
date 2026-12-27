@@ -12,8 +12,11 @@ import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import Gio from 'gi://Gio';
 
+import { InjectionManager } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { UnlockDialog } from 'resource:///org/gnome/shell/ui/unlockDialog.js';
+
+import { blurIfGtk4 } from './gtk4Blur.js';
 
 const SYMBOLS = ['0', '1', '</>', '#', '{}', '[]', '=>', '0x'];
 const KEYWORDS = ['git', 'sudo', 'const', 'return', 'fn()', 'async', 'void'];
@@ -103,6 +106,18 @@ export default class CrimsonLockExtension {
         this._container = null;
         this._widgetBox = null;
 
+        // Show the wallpaper sharp: GNOME calls this after it builds the
+        // lock-screen backgrounds, only to set up their blur.
+        this._injections = new InjectionManager();
+        this._injections.overrideMethod(UnlockDialog.prototype, '_updateBackgroundEffects',
+            () => function () {
+                for (const widget of this._backgroundGroup)
+                    widget.remove_effect_by_name('blur');
+            });
+
+        this._focusId = global.display.connect('notify::focus-window',
+            () => blurIfGtk4(global.display.focus_window));
+
         // The unlock dialog is constructed fresh on every lock and torn down
         // on unlock, so watch for it rather than assuming it exists: the
         // signal covers the common case, the 1s poll covers re-creation.
@@ -117,6 +132,9 @@ export default class CrimsonLockExtension {
     }
 
     disable() {
+        global.display.disconnect(this._focusId);
+        this._injections.clear();
+        this._injections = null;
         if (this._lockedId) {
             Main.screenShield.disconnect(this._lockedId);
             this._lockedId = null;
@@ -182,6 +200,13 @@ export default class CrimsonLockExtension {
             reactive: false,
             can_focus: false,
             track_hover: false,
+        });
+
+        // GNOME destroys everything in the background group when the monitors
+        // change; stop the timers then, and let _sync build it again.
+        this._container.connect('destroy', () => {
+            this._container = null;
+            this._teardown();
         });
 
         // Sit above the wallpaper but below the clock/password prompt.

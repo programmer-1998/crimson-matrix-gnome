@@ -170,21 +170,14 @@ fi
 log "Installing GTK3/GTK4 frosted glass CSS & macOS window controls (with backup to $BACKUP_DIR)..."
 backup_if_exists "$HOME/.config/gtk-3.0/gtk.css"
 backup_if_exists "$HOME/.config/gtk-4.0/gtk.css"
-run_cmd mkdir -p "$HOME/.config/gtk-3.0/macos-controls" "$HOME/.config/gtk-4.0/macos-controls"
+run_cmd mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
 if [ "$DRY_RUN" -eq 1 ]; then
-    echo "[DRY-RUN] Template __HOME__ -> $HOME in gtk-3.0/gtk.css, copy gtk-4.0/gtk.css, and install macos-controls/"
+    echo "[DRY-RUN] Template __HOME__ -> $HOME in gtk-3.0/gtk.css and copy gtk-4.0/gtk.css"
 else
     sed "s|__HOME__|$HOME|g" "$REPO_DIR/gtk-config/gtk-3.0/gtk.css" > "$HOME/.config/gtk-3.0/gtk.css"
     cp "$REPO_DIR/gtk-config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
-    cp "$REPO_DIR/gtk-config/gtk-3.0/macos-window-controls.css" "$HOME/.config/gtk-3.0/"
-    cp "$REPO_DIR/gtk-config/gtk-4.0/macos-window-controls.css" "$HOME/.config/gtk-4.0/"
-    cp "$REPO_DIR/gtk-config/gtk-3.0/macos-controls/"*.svg "$HOME/.config/gtk-3.0/macos-controls/"
-    cp "$REPO_DIR/gtk-config/gtk-4.0/macos-controls/"*.svg "$HOME/.config/gtk-4.0/macos-controls/"
-    ln -sf gtk.css "$HOME/.config/gtk-4.0/gtk-dark.css"
-    if command -v flatpak >/dev/null 2>&1; then
-        flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro || true
-    fi
 fi
+run_cmd "$REPO_DIR/scripts/install-macos-controls.sh"
 
 # 8. Conky HUD & Live Hacker Matrix Stream
 log "Installing Conky HUD widgets and Ruby-Red Matrix rain..."
@@ -227,21 +220,13 @@ fi
 # 10. Blur my Shell configuration & patches
 BMS_DIR="$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx"
 if [ -d "$BMS_DIR" ]; then
-    log "Configuring & patching Blur my Shell for crimson accents and unblurred lockscreen..."
+    log "Configuring & patching Blur my Shell for crimson accents..."
     if [ "$DRY_RUN" -eq 1 ]; then
         echo "[DRY-RUN] dconf load /org/gnome/shell/extensions/blur-my-shell/ < dconf/blur-my-shell.dconf"
         echo "[DRY-RUN] python3 extensions-patches/blur-my-shell/patch-bms-css.py"
     else
         dconf load /org/gnome/shell/extensions/blur-my-shell/ < "$REPO_DIR/dconf/blur-my-shell.dconf"
         python3 "$REPO_DIR/extensions-patches/blur-my-shell/patch-bms-css.py" --css "$BMS_DIR/stylesheet.css"
-
-        # Apply unblurred lockscreen.js patch only if StaticBlur/UnlockDialog layout matches
-        if grep -q "UnlockDialog.prototype._createBackground" "$BMS_DIR/components/lockscreen.js" 2>/dev/null; then
-            [ ! -f "$BMS_DIR/components/lockscreen.js.cmg-bak" ] && cp "$BMS_DIR/components/lockscreen.js" "$BMS_DIR/components/lockscreen.js.cmg-bak"
-            cp "$REPO_DIR/extensions-patches/blur-my-shell/lockscreen.js" "$BMS_DIR/components/lockscreen.js"
-        else
-            warn "Blur my Shell lockscreen.js structure differs on this version; leaving it untouched."
-        fi
         gnome-extensions enable blur-my-shell@aunetx || true
         gnome-extensions disable blur-my-shell@aunetx && sleep 1 && gnome-extensions enable blur-my-shell@aunetx || true
     fi
@@ -256,7 +241,7 @@ CL_DIR="$HOME/.local/share/gnome-shell/extensions/crimson-lock@sina"
 if [ -d "$CL_SRC" ]; then
     log "Installing Crimson Lock lock-screen extension..."
     run_cmd mkdir -p "$CL_DIR"
-    run_cmd cp "$CL_SRC/metadata.json" "$CL_SRC/extension.js" "$CL_SRC/stylesheet.css" "$CL_DIR/"
+    run_cmd cp "$CL_SRC"/* "$CL_DIR/"
     if [ "$DRY_RUN" -eq 0 ]; then
         # GNOME only rescans the extensions directory at startup, so enable it
         # through gsettings; it activates on the next login.
@@ -283,65 +268,17 @@ if [ "$DRY_RUN" -eq 0 ] && dconf list /org/gnome/shell/extensions/zorin-dash/ >/
     dconf load /org/gnome/shell/extensions/zorin-dash/ < "$REPO_DIR/dconf/dash.dconf" || true
 fi
 
-# 11. Optional GDM Login Screen & Zorin Mode fallback
+# 10c. Login guard — puts the look back when an update resets it
+log "Installing the login guard that keeps settings across updates..."
+GUARD_DIR="$HOME/.local/share/crimson-matrix"
+run_cmd mkdir -p "$GUARD_DIR"
+run_cmd cp "$REPO_DIR/scripts/crimson-guard.py" "$REPO_DIR/extensions-patches/blur-my-shell/patch-bms-css.py" "$GUARD_DIR/"
+run_cmd python3 "$GUARD_DIR/crimson-guard.py" --install
+
+# 11. Login screen, Zorin fallback theme and the apt hook that keeps them
 if [ "$SKIP_GDM" -eq 0 ]; then
-    if [ -f /etc/gdm3/greeter.dconf-defaults ]; then
-        log "Configuring GDM login wallpaper..."
-        run_cmd sudo cp "$REPO_DIR/wallpaper/wallpaper.png" /usr/share/backgrounds/crimson-matrix-login.png
-        run_cmd sudo chmod 644 /usr/share/backgrounds/crimson-matrix-login.png
-        if [ "$DRY_RUN" -eq 0 ]; then
-            sudo mkdir -p /etc/dconf/db/gdm.d 2>/dev/null || true
-            if grep -q "^\[org/gnome/desktop/background\]" /etc/gdm3/greeter.dconf-defaults; then
-                sudo cp /etc/gdm3/greeter.dconf-defaults /etc/gdm3/greeter.dconf-defaults.cmg-bak 2>/dev/null || true
-                sudo python3 - <<'PYEOF'
-from pathlib import Path
-p = Path("/etc/gdm3/greeter.dconf-defaults")
-txt = p.read_text(encoding="utf-8")
-block = (
-    "\n[org/gnome/desktop/background]\n"
-    "picture-uri='file:///usr/share/backgrounds/crimson-matrix-login.png'\n"
-    "picture-uri-dark='file:///usr/share/backgrounds/crimson-matrix-login.png'\n"
-    "picture-options='zoom'\n"
-)
-if "crimson-matrix-login.png" not in txt:
-    txt = txt + block
-    p.write_text(txt, encoding="utf-8")
-PYEOF
-            fi
-            sudo dconf update || true
-        fi
-    fi
-
-    # Zorin OS red fallback mode
-    if [ -f /usr/share/gnome-shell/modes/zorin.json ] && [ -d /usr/share/gnome-shell/theme/ZorinRed-Dark ]; then
-        log "Setting Zorin OS shell fallback theme to ZorinRed-Dark..."
-        if [ "$DRY_RUN" -eq 0 ]; then
-            sudo cp /usr/share/gnome-shell/modes/zorin.json /usr/share/gnome-shell/modes/zorin.json.cmg-bak 2>/dev/null || true
-            sudo python3 - <<'PYEOF'
-import json
-from pathlib import Path
-p = Path("/usr/share/gnome-shell/modes/zorin.json")
-data = json.loads(p.read_text(encoding="utf-8"))
-data["themeResourceName"] = "theme/ZorinRed-Dark/gnome-shell-theme.gresource"
-p.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
-PYEOF
-        fi
-    fi
-
-    # Allow user-theme on unlock-dialog if system extension exists
-    UT_META="/usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com/metadata.json"
-    if [ -f "$UT_META" ] && [ "$DRY_RUN" -eq 0 ]; then
-        sudo python3 - <<PYEOF
-import json
-from pathlib import Path
-p = Path("$UT_META")
-data = json.loads(p.read_text(encoding="utf-8"))
-modes = data.setdefault("session-modes", ["user"])
-if "unlock-dialog" not in modes:
-    modes.append("unlock-dialog")
-    p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-PYEOF
-    fi
+    log "Configuring the login screen and the update-proof system tweaks..."
+    run_cmd sudo "$REPO_DIR/scripts/persist-root.sh" "$REPO_DIR/wallpaper/wallpaper.png"
 fi
 
 # 12. Start Conky live immediately!

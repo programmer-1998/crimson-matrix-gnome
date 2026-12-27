@@ -87,7 +87,13 @@ window.background headerbar,
 window.background headerbar.titlebar,
 window.background toolbarview > .top-bar {
     background-color: rgba(0, 0, 0, 0.15);
+    background-image: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Title bars GNOME draws for X11 apps: solid, because nothing is blurred behind them */
+window:not(.background) .titlebar {
+    background: #0d0b0d;
 }
 
 /* Pathbar pills */

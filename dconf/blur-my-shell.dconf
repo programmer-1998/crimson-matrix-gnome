@@ -18,7 +18,7 @@ opacity=230
 pipeline='pipeline_migrated_dynamic_blur_2'
 pipeline-auto-mode=false
 static-blur=true
-whitelist=['org.gnome.Nautilus', 'nautilus', 'org.gnome.Terminal', 'gnome-terminal', 'Gnome-terminal', 'gnome-terminal-server', 'gnome-control-center', 'org.gnome.Settings', 'ControlCenter', 'org.gnome.ControlCenter']
+whitelist=['xdg-desktop-portal*', 'org.gnome.Nautilus*', 'org.gnome.Terminal', 'gnome-terminal*', 'gnome-control-center', 'org.gnome.Settings', 'org.gnome.Shell.Extensions', 'org.gnome.Zenity']
 
 [coverflow-alt-tab]
 pipeline='pipeline_default'
@@ -32,7 +32,7 @@ static-blur=false
 style-dash-to-dock=2
 
 [lockscreen]
-blur=true
+blur=false
 pipeline='pipeline_clean'
 pipeline-auto-mode=false
 

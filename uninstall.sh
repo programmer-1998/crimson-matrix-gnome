@@ -22,6 +22,11 @@ if [ -f "$BMS_DIR/components/lockscreen.js.cmg-bak" ]; then
     mv "$BMS_DIR/components/lockscreen.js.cmg-bak" "$BMS_DIR/components/lockscreen.js"
 fi
 
+log "Removing the login guard..."
+systemctl --user disable crimson-guard.service 2>/dev/null || true
+rm -f "$HOME/.config/systemd/user/crimson-guard.service"
+rm -rf "$HOME/.local/share/crimson-matrix"
+
 log "Removing Crimson Lock lock-screen extension..."
 rm -rf "$HOME/.local/share/gnome-shell/extensions/crimson-lock@sina"
 CUR=$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo "[]")
@@ -57,6 +62,16 @@ fi
 rm -rf "$HOME/.config/gtk-3.0/macos-controls" "$HOME/.config/gtk-3.0/macos-window-controls.css" \
        "$HOME/.config/gtk-4.0/macos-controls" "$HOME/.config/gtk-4.0/macos-window-controls.css"
 
+rm -f "$HOME/.config/environment.d/60-crimson-qt.conf"
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak override --user --nofilesystem=xdg-config/gtk-3.0 --nofilesystem=xdg-config/gtk-4.0 --nofilesystem=~/.themes || true
+    flatpak list --app --columns=application,runtime | while read -r app runtime; do
+        case "$runtime" in
+            org.kde.*) flatpak override --user --socket=wayland "$app" || true ;;
+        esac
+    done
+fi
+
 log "Removing installed theme, icon pack, cursors, fonts, and Conky files..."
 rm -rf "$HOME/.themes/Colloid-Red-Dark" \
        "$HOME/.local/share/icons/Glass-Squircle-Red" \
@@ -69,4 +84,4 @@ rm -rf "$HOME/.themes/Colloid-Red-Dark" \
 
 fc-cache -fv "$HOME/.local/share/fonts" >/dev/null 2>&1 || true
 
-log "Done! Optionally restore /etc/gdm3/greeter.dconf-defaults.cmg-bak and /usr/share/gnome-shell/modes/zorin.json.cmg-bak with sudo if modified."
+log "Done! To undo the system part too: sudo ./scripts/persist-root.sh --remove"

@@ -44,9 +44,11 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 | **9,100+ Scalable SVG Icons** | Brand-new **`Glass-Squircle-Red`** vector icon pack with **50+ hand-crafted bespoke redesigns** (Files, Terminal, Settings, Clocks, Calendar, Planify, Contacts, Backup, Archive, Mail, Scanner, Android Studio, Antigravity, OpenCode, Gemini, Grok, Adobe `Ps`/`Pr`/`Ae`/`Acrobat`, Office `W`/`X`/`P`, VPN clients & more), **1,323+ stripped & luminance-mapped** Linux app SVGs (`Tela-circle` origin + 4,366 freedesktop/Flatpak/Snap symlinks), and **3,379+ developer & brand marks** (`Simple Icons` CC0) — all inside a uniform obsidian smoked-glass squircle frame (**~23 MB**, razor-sharp at 1080p–4K). |
 | **Universal Icon Auto-Wrapper** | Never see a mismatched icon again. `scripts/wrap-missing-icons.py` scans every `.desktop` file on your machine (`apt`, Flatpak, Snap, AppImage), wraps any missing app's real icon into the exact dark glass squircle + crimson luminance ramp, and falls back to a sleek **monogram badge** or **blank glass squircle** if an app ships no icon at all. Includes an optional **systemd user watcher** to auto-style newly installed apps. |
 | **Frosted-Glass GTK3 & GTK4** | Ultra-translucent glass styling (`10%` window/view, `8%` sidebar, `15%` headerbar) for Nautilus, Settings, Terminal, and Libadwaita apps paired with `Blur my Shell`. |
-| **macOS Traffic-Light Controls** | Theme-independent red (`#ff5f57`), yellow (`#febc2e`), and green (`#28c840`) circle buttons (`close`, `minimize`, `maximize`) loaded at GTK `USER` priority (800) with hover glyphs, pressed & backdrop states — works across **every GTK3/GTK4/Libadwaita & Flatpak app regardless of theme**. |
+| **macOS Traffic-Light Controls** | Theme-independent red (`#ff5f57`), yellow (`#febc2e`), and green (`#28c840`) circle buttons (`close`, `minimize`, `maximize`) loaded at GTK `USER` priority (800) with hover glyphs, pressed & backdrop states — works across **GTK3, GTK4/Libadwaita, X11, Qt and Flatpak apps regardless of theme** ([exceptions](#macos-traffic-light-window-controls-theme-independent)). |
+| **Survives Updates** | `crimson-guard` restores reset settings and re-reddens Blur my Shell at login; an apt hook re-applies the Zorin and lock-screen edits after every package update. |
 | **Crimson *Blur my Shell* Patch** | Version-agnostic `patch-bms-css.py` replaces GNOME's default `#3584e4` blue Quick Settings toggles and strips incompatible `-st-accent-*` declarations on GNOME 46, keeping Quick Settings, notifications, and app menus consistently crimson (`#e01b24`). |
-| **Clean Unblurred Lockscreen & GDM** | Patches `Blur my Shell`'s `lockscreen.js` to render your crisp, **unblurred** desktop wallpaper via `Background.BackgroundManager`, plus optional GDM login screen background configuration. |
+| **Clean Unblurred Lockscreen & GDM** | `crimson-lock@sina` removes GNOME's own lock-screen blur, so the wallpaper stays crisp without patching other extensions. The login screen wallpaper is set through `com.ubuntu.login-screen`, the key Ubuntu-based GDM really reads. |
+| **Blur Behind Every GTK 4 Window** | File pickers and other portal dialogs are blurred out of the box, and `crimson-lock@sina` adds each GTK 4 app to Blur my Shell the first time you focus it. |
 | **Crimson Lock Screen** | `crimson-lock@sina` brings the desktop look to the lock screen, where Conky cannot draw: **Matrix rain** in the same side corridors and a **CPU / RAM / disk / uptime** strip, built from St/Clutter actors inside the unlock dialog. The stock clock is restyled in **Orore** with a crimson glow and a glass password field. |
 | **One-Command Install & Rollback** | Idempotent `install.sh` with automatic backups, `--dry-run` preview, multi-distro package detection (`apt` / `dnf` / `pacman`), and clean `uninstall.sh`. |
 
@@ -72,6 +74,13 @@ Works across **GTK3**, **GTK4 / Libadwaita**, **Mutter X11**, and **Flatpak** ap
 # Or also move buttons to the macOS left side
 ./scripts/install-macos-controls.sh --left
 ```
+
+| App type | Buttons |
+| --- | --- |
+| GTK3, GTK4/Libadwaita (native & Flatpak), X11 apps, Qt/KDE apps | Automatic. Qt runs through XWayland so GNOME draws its title bar. |
+| Chrome, Brave | Turn on **Settings → Appearance → Use GTK**. |
+| VS Code | Set `"window.titleBarStyle": "native"`. |
+| Apps that paint their own title bar (Discord, Spotify, Claude, Antigravity…) | Not possible from outside the app. |
 
 ### Clean Unblurred Lockscreen (`Super + L`)
 <p align="center">
@@ -121,7 +130,7 @@ Works across **GTK3**, **GTK4 / Libadwaita**, **Mutter X11**, and **Flatpak** ap
 | :--- | :--- |
 | `--dry-run` | Preview every action without modifying your system |
 | `--skip-packages` | Skip installing system packages (`apt` / `dnf` / `pacman`) |
-| `--skip-gdm` | Skip `sudo` GDM login wallpaper, system-wide font copy, and `zorin.json` edits |
+| `--skip-gdm` | Skip `sudo` GDM login wallpaper, system-wide font copy, and the apt hook that keeps the Zorin edits |
 | `--blank-fallback` | Use a clean **blank smoked-glass squircle** instead of crimson monograms for apps with no icon file |
 | `--watch-icons` | Enable a `systemd --user` watcher so newly installed apps automatically receive `Glass-Squircle-Red` icons |
 | `-h`, `--help` | Show CLI usage help |
@@ -223,8 +232,10 @@ Prefer doing everything step by step?
 
    dconf load /org/gnome/shell/extensions/blur-my-shell/ < dconf/blur-my-shell.dconf
    python3 extensions-patches/blur-my-shell/patch-bms-css.py
-   cp extensions-patches/blur-my-shell/lockscreen.js \
-      "$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/lockscreen.js"
+   mkdir -p ~/.local/share/crimson-matrix
+   cp scripts/crimson-guard.py extensions-patches/blur-my-shell/patch-bms-css.py ~/.local/share/crimson-matrix/
+   python3 ~/.local/share/crimson-matrix/crimson-guard.py --install
+   sudo ./scripts/persist-root.sh wallpaper/wallpaper.png
    ```
 7. **Start Conky now:**
    ```bash
@@ -260,14 +271,8 @@ wallpaper is unblurred.
 
 ## 🩺 Troubleshooting
 
-- **Quick Settings turned blue after a GNOME extension update:**  
-  `Blur my Shell` auto-updates overwrite its `stylesheet.css`. Re-run:
-  ```bash
-  python3 extensions-patches/blur-my-shell/patch-bms-css.py
-  gnome-extensions disable blur-my-shell@aunetx && sleep 1 && gnome-extensions enable blur-my-shell@aunetx
-  ```
-- **Lockscreen turned blurred again after an update:**  
-  Copy `extensions-patches/blur-my-shell/lockscreen.js` back into `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/` and reload the extension.
+- **Something went back to default after an update:**  
+  Log out and back in; `crimson-guard` runs at every login. If it is still wrong, check `systemctl --user status crimson-guard`. For the login screen, re-run `sudo ./scripts/persist-root.sh wallpaper/wallpaper.png` and reboot.
 - **Matrix animation disappears after login:**  
   Make sure there are no duplicate Conky autostart files in `~/.config/autostart/` and that `~/.conky/conky-startup.sh` launches `hacker_matrix` first. Check active processes:
   ```bash
@@ -309,12 +314,15 @@ crimson-matrix-gnome/
 ├── extensions/
 │   └── crimson-lock@sina/           # Matrix rain + telemetry on the GNOME lock screen
 ├── extensions-patches/
-│   ├── blur-my-shell/               # Version-agnostic CSS patcher + unblurred lockscreen.js
+│   ├── blur-my-shell/               # Version-agnostic CSS patcher
 │   ├── shell-theme/                 # Cyber-Red lock screen CSS (already applied to the theme)
 │   ├── user-theme/                  # metadata.json reference with unlock-dialog mode
 │   └── zorin-mode/                  # Zorin OS fallback theme reference
 ├── dconf/                           # Sanitized Blur my Shell & floating dock presets
 ├── scripts/
+│   ├── crimson-guard.py             # Restores the look at login after updates
+│   ├── persist-root.sh              # Login wallpaper + apt hook (sudo)
+│   ├── install-macos-controls.sh    # macOS window buttons for GTK, Qt & Flatpak
 │   └── wrap-missing-icons.py        # Universal Glass-Squircle-Red icon auto-wrapper & watcher
 ├── install.sh                       # One-command installer with backups & dry-run
 ├── uninstall.sh                     # Clean uninstaller & backup restorer
