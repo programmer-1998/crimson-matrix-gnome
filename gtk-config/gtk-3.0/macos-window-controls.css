@@ -1,0 +1,143 @@
+/* ==========================================================================
+ * macOS Traffic-Light Window Controls (GTK 3 + Mutter X11 SSD)
+ * Theme-independent: loads at USER priority (800) so Close (Red), Minimize
+ * (Yellow), and Maximize (Green) stay consistent across every GTK3 theme.
+ * ========================================================================== */
+
+headerbar button.titlebutton.close,
+headerbar button.titlebutton.minimize,
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.close,
+.titlebar button.titlebutton.minimize,
+.titlebar button.titlebutton.maximize,
+.titlebar.default-decoration button.titlebutton.close,
+.default-decoration button.titlebutton.close,
+.titlebar.default-decoration button.titlebutton.minimize,
+.default-decoration button.titlebutton.minimize,
+.default-decoration button.titlebutton.maximize {
+    min-width: 14px;
+    min-height: 14px;
+    padding: 0px;
+    margin: 0px 4px;
+    border: none;
+    border-radius: 9999px;
+    box-shadow: none;
+    outline: none;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+    color: transparent;
+    -gtk-icon-shadow: none;
+}
+
+headerbar button.titlebutton.close image,
+headerbar button.titlebutton.minimize image,
+headerbar button.titlebutton.maximize image,
+.titlebar button.titlebutton.close image,
+.titlebar button.titlebutton.minimize image,
+.titlebar button.titlebutton.maximize image,
+.default-decoration button.titlebutton.close image,
+.default-decoration button.titlebutton.minimize image,
+.default-decoration button.titlebutton.maximize image {
+    opacity: 0;
+    background: none;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Normal focused circles */
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close,
+.default-decoration button.titlebutton.close {
+    background-image: url("macos-controls/close.svg");
+}
+
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize,
+.default-decoration button.titlebutton.minimize {
+    background-image: url("macos-controls/minimize.svg");
+}
+
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize,
+.default-decoration button.titlebutton.maximize {
+    background-image: url("macos-controls/maximize.svg");
+}
+
+.maximized headerbar button.titlebutton.maximize,
+.maximized .titlebar button.titlebutton.maximize {
+    background-image: url("macos-controls/restore.svg");
+}
+
+/* Unfocused / Backdrop state */
+headerbar:backdrop button.titlebutton.close,
+.titlebar:backdrop button.titlebutton.close,
+.default-decoration:backdrop button.titlebutton.close {
+    background-image: url("macos-controls/close-backdrop.svg");
+}
+
+headerbar:backdrop button.titlebutton.minimize,
+.titlebar:backdrop button.titlebutton.minimize,
+.default-decoration:backdrop button.titlebutton.minimize {
+    background-image: url("macos-controls/minimize-backdrop.svg");
+}
+
+headerbar:backdrop button.titlebutton.maximize,
+.titlebar:backdrop button.titlebutton.maximize,
+.default-decoration:backdrop button.titlebutton.maximize {
+    background-image: url("macos-controls/maximize-backdrop.svg");
+}
+
+.maximized headerbar:backdrop button.titlebutton.maximize,
+.maximized .titlebar:backdrop button.titlebutton.maximize {
+    background-image: url("macos-controls/restore-backdrop.svg");
+}
+
+/* Hover */
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover,
+.default-decoration button.titlebutton.close:hover {
+    background-image: url("macos-controls/close-hover.svg");
+}
+
+headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:hover,
+.default-decoration button.titlebutton.minimize:hover {
+    background-image: url("macos-controls/minimize-hover.svg");
+}
+
+headerbar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:hover,
+.default-decoration button.titlebutton.maximize:hover {
+    background-image: url("macos-controls/maximize-hover.svg");
+}
+
+.maximized headerbar button.titlebutton.maximize:hover,
+.maximized .titlebar button.titlebutton.maximize:hover {
+    background-image: url("macos-controls/restore-hover.svg");
+}
+
+/* Active / Pressed */
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active,
+.default-decoration button.titlebutton.close:active {
+    background-image: url("macos-controls/close-active.svg");
+}
+
+headerbar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.minimize:active,
+.default-decoration button.titlebutton.minimize:active {
+    background-image: url("macos-controls/minimize-active.svg");
+}
+
+headerbar button.titlebutton.maximize:active,
+.titlebar button.titlebutton.maximize:active,
+.default-decoration button.titlebutton.maximize:active {
+    background-image: url("macos-controls/maximize-active.svg");
+}
+
+.maximized headerbar button.titlebutton.maximize:active,
+.maximized .titlebar button.titlebutton.maximize:active {
+    background-image: url("macos-controls/restore-active.svg");
+}

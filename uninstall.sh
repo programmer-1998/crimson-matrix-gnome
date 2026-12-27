@@ -54,6 +54,8 @@ if [ -n "$LATEST_BAK" ]; then
 else
     rm -f "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 fi
+rm -rf "$HOME/.config/gtk-3.0/macos-controls" "$HOME/.config/gtk-3.0/macos-window-controls.css" \
+       "$HOME/.config/gtk-4.0/macos-controls" "$HOME/.config/gtk-4.0/macos-window-controls.css"
 
 log "Removing installed theme, icon pack, cursors, fonts, and Conky files..."
 rm -rf "$HOME/.themes/Colloid-Red-Dark" \

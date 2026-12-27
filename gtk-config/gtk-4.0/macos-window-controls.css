@@ -1,0 +1,208 @@
+/* ==========================================================================
+ * macOS Traffic-Light Window Controls (GTK 4 / Libadwaita)
+ * Theme-independent: loads at USER priority (800) so Close (Red), Minimize
+ * (Yellow), and Maximize (Green) stay consistent across every GTK4 theme.
+ * ========================================================================== */
+
+windowcontrols {
+    border-spacing: 0px;
+}
+
+windowcontrols > button.close,
+windowcontrols > button.minimize,
+windowcontrols > button.maximize,
+headerbar windowcontrols > button.close,
+headerbar windowcontrols > button.minimize,
+headerbar windowcontrols > button.maximize,
+toolbarview > .top-bar headerbar windowcontrols > button.close,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize,
+toolbarview > .bottom-bar headerbar windowcontrols > button.close,
+toolbarview > .bottom-bar headerbar windowcontrols > button.minimize,
+toolbarview > .bottom-bar headerbar windowcontrols > button.maximize,
+headerbar.flat windowcontrols > button.close,
+headerbar.flat windowcontrols > button.minimize,
+headerbar.flat windowcontrols > button.maximize,
+headerbar.default-decoration windowcontrols > button.close,
+headerbar.default-decoration windowcontrols > button.minimize,
+headerbar.default-decoration windowcontrols > button.maximize,
+headerbar button.titlebutton.close,
+headerbar button.titlebutton.minimize,
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.close,
+.titlebar button.titlebutton.minimize,
+.titlebar button.titlebutton.maximize {
+    min-width: 14px;
+    min-height: 14px;
+    padding: 0px;
+    margin: 0px 4px;
+    border: none;
+    border-radius: 9999px;
+    box-shadow: none;
+    outline: none;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+    color: transparent;
+    transition: opacity 120ms ease;
+}
+
+/* Suppress inner Libadwaita / Colloid / Adwaita pill & symbolic glyph completely */
+windowcontrols > button.close > image,
+windowcontrols > button.minimize > image,
+windowcontrols > button.maximize > image,
+headerbar windowcontrols > button.close > image,
+headerbar windowcontrols > button.minimize > image,
+headerbar windowcontrols > button.maximize > image,
+toolbarview > .top-bar headerbar windowcontrols > button.close > image,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize > image,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize > image,
+toolbarview > .top-bar headerbar windowcontrols > button.close:backdrop > image,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize:backdrop > image,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize:backdrop > image,
+headerbar.flat windowcontrols > button.close > image,
+headerbar.flat windowcontrols > button.minimize > image,
+headerbar.flat windowcontrols > button.maximize > image,
+headerbar.flat windowcontrols > button.close:backdrop > image,
+headerbar.flat windowcontrols > button.minimize:backdrop > image,
+headerbar.flat windowcontrols > button.maximize:backdrop > image,
+headerbar button.titlebutton.close > image,
+headerbar button.titlebutton.minimize > image,
+headerbar button.titlebutton.maximize > image,
+.titlebar button.titlebutton.close > image,
+.titlebar button.titlebutton.minimize > image,
+.titlebar button.titlebutton.maximize > image {
+    opacity: 0;
+    background: none;
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0px;
+    margin: 0px;
+}
+
+/* Normal focused circles */
+windowcontrols > button.close,
+toolbarview > .top-bar headerbar windowcontrols > button.close,
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+    background-image: url("macos-controls/close.svg");
+}
+
+windowcontrols > button.minimize,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize,
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+    background-image: url("macos-controls/minimize.svg");
+}
+
+windowcontrols > button.maximize,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize,
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+    background-image: url("macos-controls/maximize.svg");
+}
+
+window.maximized windowcontrols > button.maximize,
+window.maximized toolbarview > .top-bar headerbar windowcontrols > button.maximize,
+.maximized headerbar button.titlebutton.maximize {
+    background-image: url("macos-controls/restore.svg");
+}
+
+/* Unfocused / Backdrop state */
+windowcontrols:backdrop > button.close,
+toolbarview > .top-bar headerbar windowcontrols > button.close:backdrop,
+headerbar:backdrop button.titlebutton.close,
+.titlebar:backdrop button.titlebutton.close {
+    background-image: url("macos-controls/close-backdrop.svg");
+}
+
+windowcontrols:backdrop > button.minimize,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize:backdrop,
+headerbar:backdrop button.titlebutton.minimize,
+.titlebar:backdrop button.titlebutton.minimize {
+    background-image: url("macos-controls/minimize-backdrop.svg");
+}
+
+windowcontrols:backdrop > button.maximize,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize:backdrop,
+headerbar:backdrop button.titlebutton.maximize,
+.titlebar:backdrop button.titlebutton.maximize {
+    background-image: url("macos-controls/maximize-backdrop.svg");
+}
+
+window.maximized windowcontrols:backdrop > button.maximize,
+window.maximized toolbarview > .top-bar headerbar windowcontrols > button.maximize:backdrop,
+.maximized headerbar:backdrop button.titlebutton.maximize {
+    background-image: url("macos-controls/restore-backdrop.svg");
+}
+
+/* Hover: reveal all 3 glyphs macOS-style */
+windowcontrols:hover > button.close,
+windowcontrols > button.close:hover,
+toolbarview > .top-bar headerbar windowcontrols > button.close:hover,
+toolbarview > .top-bar headerbar windowcontrols:hover > button.close,
+toolbarview > .top-bar headerbar windowcontrols > button.close:backdrop:hover,
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+    background-image: url("macos-controls/close-hover.svg");
+}
+
+windowcontrols:hover > button.minimize,
+windowcontrols > button.minimize:hover,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize:hover,
+toolbarview > .top-bar headerbar windowcontrols:hover > button.minimize,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize:backdrop:hover,
+headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:hover {
+    background-image: url("macos-controls/minimize-hover.svg");
+}
+
+windowcontrols:hover > button.maximize,
+windowcontrols > button.maximize:hover,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize:hover,
+toolbarview > .top-bar headerbar windowcontrols:hover > button.maximize,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize:backdrop:hover,
+headerbar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:hover {
+    background-image: url("macos-controls/maximize-hover.svg");
+}
+
+window.maximized windowcontrols:hover > button.maximize,
+window.maximized windowcontrols > button.maximize:hover,
+window.maximized toolbarview > .top-bar headerbar windowcontrols > button.maximize:hover,
+window.maximized toolbarview > .top-bar headerbar windowcontrols:hover > button.maximize,
+.maximized headerbar button.titlebutton.maximize:hover {
+    background-image: url("macos-controls/restore-hover.svg");
+}
+
+/* Pressed / Active */
+windowcontrols > button.close:active,
+toolbarview > .top-bar headerbar windowcontrols > button.close:active,
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active {
+    background-image: url("macos-controls/close-active.svg");
+}
+
+windowcontrols > button.minimize:active,
+toolbarview > .top-bar headerbar windowcontrols > button.minimize:active,
+headerbar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.minimize:active {
+    background-image: url("macos-controls/minimize-active.svg");
+}
+
+windowcontrols > button.maximize:active,
+toolbarview > .top-bar headerbar windowcontrols > button.maximize:active,
+headerbar button.titlebutton.maximize:active,
+.titlebar button.titlebutton.maximize:active {
+    background-image: url("macos-controls/maximize-active.svg");
+}
+
+window.maximized windowcontrols > button.maximize:active,
+window.maximized toolbarview > .top-bar headerbar windowcontrols > button.maximize:active,
+.maximized headerbar button.titlebutton.maximize:active {
+    background-image: url("macos-controls/restore-active.svg");
+}

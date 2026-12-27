@@ -20,3 +20,6 @@ window.desktopwindow fixed,
 .file-item-hover {
     background-color: rgba(238, 238, 238, 0.2);
 }
+
+/* Theme-independent macOS Traffic-Light Window Controls */
+@import url("macos-window-controls.css");

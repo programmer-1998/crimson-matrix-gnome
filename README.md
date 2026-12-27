@@ -44,6 +44,7 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 | **9,100+ Scalable SVG Icons** | Brand-new **`Glass-Squircle-Red`** vector icon pack with **50+ hand-crafted bespoke redesigns** (Files, Terminal, Settings, Clocks, Calendar, Planify, Contacts, Backup, Archive, Mail, Scanner, Android Studio, Antigravity, OpenCode, Gemini, Grok, Adobe `Ps`/`Pr`/`Ae`/`Acrobat`, Office `W`/`X`/`P`, VPN clients & more), **1,323+ stripped & luminance-mapped** Linux app SVGs (`Tela-circle` origin + 4,366 freedesktop/Flatpak/Snap symlinks), and **3,379+ developer & brand marks** (`Simple Icons` CC0) — all inside a uniform obsidian smoked-glass squircle frame (**~23 MB**, razor-sharp at 1080p–4K). |
 | **Universal Icon Auto-Wrapper** | Never see a mismatched icon again. `scripts/wrap-missing-icons.py` scans every `.desktop` file on your machine (`apt`, Flatpak, Snap, AppImage), wraps any missing app's real icon into the exact dark glass squircle + crimson luminance ramp, and falls back to a sleek **monogram badge** or **blank glass squircle** if an app ships no icon at all. Includes an optional **systemd user watcher** to auto-style newly installed apps. |
 | **Frosted-Glass GTK3 & GTK4** | Ultra-translucent glass styling (`10%` window/view, `8%` sidebar, `15%` headerbar) for Nautilus, Settings, Terminal, and Libadwaita apps paired with `Blur my Shell`. |
+| **macOS Traffic-Light Controls** | Theme-independent red (`#ff5f57`), yellow (`#febc2e`), and green (`#28c840`) circle buttons (`close`, `minimize`, `maximize`) loaded at GTK `USER` priority (800) with hover glyphs, pressed & backdrop states — works across **every GTK3/GTK4/Libadwaita & Flatpak app regardless of theme**. |
 | **Crimson *Blur my Shell* Patch** | Version-agnostic `patch-bms-css.py` replaces GNOME's default `#3584e4` blue Quick Settings toggles and strips incompatible `-st-accent-*` declarations on GNOME 46, keeping Quick Settings, notifications, and app menus consistently crimson (`#e01b24`). |
 | **Clean Unblurred Lockscreen & GDM** | Patches `Blur my Shell`'s `lockscreen.js` to render your crisp, **unblurred** desktop wallpaper via `Background.BackgroundManager`, plus optional GDM login screen background configuration. |
 | **Crimson Lock Screen** | `crimson-lock@sina` brings the desktop look to the lock screen, where Conky cannot draw: **Matrix rain** in the same side corridors and a **CPU / RAM / disk / uptime** strip, built from St/Clutter actors inside the unlock dialog. The stock clock is restyled in **Orore** with a crimson glow and a glass password field. |
@@ -57,6 +58,20 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 <p align="center">
   <img src="assets/icons-showcase.png" alt="Glass-Squircle-Red scalable SVG icon showcase featuring Files, Terminal, Settings, VS Code, Cursor, Zed, Firefox, Chrome, Brave, Discord, Telegram, Spotify, Steam, VLC, Blender, GIMP, Inkscape, OBS, Wireshark, Obsidian, Postman, Figma, Bitwarden, PyCharm, Tailscale, and Ollama" width="100%">
 </p>
+
+### macOS Traffic-Light Window Controls (Theme-Independent)
+<p align="center">
+  <img src="assets/macos-controls-preview.png" alt="macOS traffic-light window controls showing normal, hover, pressed, and backdrop states" width="460">
+</p>
+
+Works across **GTK3**, **GTK4 / Libadwaita**, **Mutter X11**, and **Flatpak** apps — even if you switch to a completely different GTK theme:
+```bash
+# Install standalone (keeps button position on the right)
+./scripts/install-macos-controls.sh
+
+# Or also move buttons to the macOS left side
+./scripts/install-macos-controls.sh --left
+```
 
 ### Clean Unblurred Lockscreen (`Super + L`)
 <p align="center">

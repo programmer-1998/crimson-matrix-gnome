@@ -166,16 +166,24 @@ else
     fi
 fi
 
-# 7. GTK3 & GTK4 Translucency CSS
-log "Installing GTK3/GTK4 frosted glass CSS (with backup to $BACKUP_DIR)..."
+# 7. GTK3 & GTK4 Translucency CSS + theme-independent macOS Traffic-Light Controls
+log "Installing GTK3/GTK4 frosted glass CSS & macOS window controls (with backup to $BACKUP_DIR)..."
 backup_if_exists "$HOME/.config/gtk-3.0/gtk.css"
 backup_if_exists "$HOME/.config/gtk-4.0/gtk.css"
-run_cmd mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
+run_cmd mkdir -p "$HOME/.config/gtk-3.0/macos-controls" "$HOME/.config/gtk-4.0/macos-controls"
 if [ "$DRY_RUN" -eq 1 ]; then
-    echo "[DRY-RUN] Template __HOME__ -> $HOME in gtk-3.0/gtk.css and copy gtk-4.0/gtk.css"
+    echo "[DRY-RUN] Template __HOME__ -> $HOME in gtk-3.0/gtk.css, copy gtk-4.0/gtk.css, and install macos-controls/"
 else
     sed "s|__HOME__|$HOME|g" "$REPO_DIR/gtk-config/gtk-3.0/gtk.css" > "$HOME/.config/gtk-3.0/gtk.css"
     cp "$REPO_DIR/gtk-config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+    cp "$REPO_DIR/gtk-config/gtk-3.0/macos-window-controls.css" "$HOME/.config/gtk-3.0/"
+    cp "$REPO_DIR/gtk-config/gtk-4.0/macos-window-controls.css" "$HOME/.config/gtk-4.0/"
+    cp "$REPO_DIR/gtk-config/gtk-3.0/macos-controls/"*.svg "$HOME/.config/gtk-3.0/macos-controls/"
+    cp "$REPO_DIR/gtk-config/gtk-4.0/macos-controls/"*.svg "$HOME/.config/gtk-4.0/macos-controls/"
+    ln -sf gtk.css "$HOME/.config/gtk-4.0/gtk-dark.css"
+    if command -v flatpak >/dev/null 2>&1; then
+        flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro || true
+    fi
 fi
 
 # 8. Conky HUD & Live Hacker Matrix Stream
