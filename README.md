@@ -2,13 +2,13 @@
 
 # 🩸 Crimson Matrix GNOME
 
-**A cyber-red hacker desktop rice for GNOME Shell 46+ (Ubuntu 24.04 & Zorin OS 18)**  
+**A cyber-red hacker desktop rice for GNOME Shell 46 (Ubuntu 24.04 & Zorin OS 18)**  
 Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Frosted-glass GTK3/4 translucency • Crimson-patched *Blur my Shell* • **9,000+ scalable `Glass-Squircle-Red` SVG icons** with automatic fallback wrapping for *every* app on your system.
 
 <p>
   <a href="https://github.com/programmer-1998/crimson-matrix-gnome/stargazers"><img src="https://img.shields.io/github/stars/programmer-1998/crimson-matrix-gnome?style=for-the-badge&color=e01b24&labelColor=0d0d10" alt="GitHub Stars"></a>
   <a href="https://github.com/programmer-1998/crimson-matrix-gnome/network/members"><img src="https://img.shields.io/github/forks/programmer-1998/crimson-matrix-gnome?style=for-the-badge&color=c01c28&labelColor=0d0d10" alt="GitHub Forks"></a>
-  <img src="https://img.shields.io/badge/GNOME-46%2B-e01b24?style=for-the-badge&logo=gnome&logoColor=white&labelColor=0d0d10" alt="GNOME 46+">
+  <img src="https://img.shields.io/badge/GNOME-46-e01b24?style=for-the-badge&logo=gnome&logoColor=white&labelColor=0d0d10" alt="GNOME 46">
   <img src="https://img.shields.io/badge/Icons-9%2C100%2B%20SVGs-ff3b45?style=for-the-badge&labelColor=0d0d10" alt="9,100+ SVG Icons">
   <img src="https://img.shields.io/badge/Conky-Lua%20%2B%20Cairo%2025FPS-b8111b?style=for-the-badge&labelColor=0d0d10" alt="Conky Lua Cairo">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20GPL--3.0-8a0810?style=for-the-badge&labelColor=0d0d10" alt="License"></a>
@@ -40,7 +40,7 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 | Component | What You Get |
 | :--- | :--- |
 | **Live Matrix Code Rain** | Custom **25 FPS Lua/Cairo Conky animation** (`hacker_stream.lua`) rendering staggered vertical columns of developer tokens (`0`, `1`, `</>`, `0x`, `{}`, `git`, `sudo`, `const`, `async`, `fn()`) with glowing crimson heads, ruby fade trails, and a smart **exclusion zone** so text never collides with your wallpaper focal graphics. |
-| **Conky System HUD** | 6 unified desktop widgets (`clock_date`, `weekday`, `cpu4cores`, `disk`, `mem`, `procs`) styled with **Orore**, **Anurati**, **Sportrop**, and **Laconic** fonts over a clean `own_window_type = 'desktop'` stack that launches cleanly underneath the Matrix layer. |
+| **Conky System HUD** | 6 unified desktop widgets (`clock_date`, `weekday`, `cpu4cores`, `disk`, `mem`, `procs`) styled with **Orore**, **Sportrop**, and **Laconic** fonts over a clean `own_window_type = 'desktop'` stack that launches cleanly underneath the Matrix layer. |
 | **9,100+ Scalable SVG Icons** | Brand-new **`Glass-Squircle-Red`** vector icon pack with **50+ hand-crafted bespoke redesigns** (Files, Terminal, Settings, Clocks, Calendar, Planify, Contacts, Backup, Archive, Mail, Scanner, Android Studio, Antigravity, OpenCode, Gemini, Grok, Adobe `Ps`/`Pr`/`Ae`/`Acrobat`, Office `W`/`X`/`P`, VPN clients & more), **1,323+ stripped & luminance-mapped** Linux app SVGs (`Tela-circle` origin + 4,366 freedesktop/Flatpak/Snap symlinks), and **3,379+ developer & brand marks** (`Simple Icons` CC0) — all inside a uniform obsidian smoked-glass squircle frame (**~23 MB**, razor-sharp at 1080p–4K). |
 | **Universal Icon Auto-Wrapper** | Never see a mismatched icon again. `scripts/wrap-missing-icons.py` scans every `.desktop` file on your machine (`apt`, Flatpak, Snap, AppImage), wraps any missing app's real icon into the exact dark glass squircle + crimson luminance ramp, and falls back to a sleek **monogram badge** or **blank glass squircle** if an app ships no icon at all. Includes an optional **systemd user watcher** to auto-style newly installed apps. |
 | **Frosted-Glass GTK3 & GTK4** | Ultra-translucent glass styling (`10%` window/view, `8%` sidebar, `15%` headerbar) for Nautilus, Settings, Terminal, and Libadwaita apps paired with `Blur my Shell`. |
@@ -50,7 +50,7 @@ Live 25 FPS Ruby-Red Lua/Cairo Matrix code rain • Conky HUD telemetry • Fros
 | **Clean Unblurred Lockscreen & GDM** | `crimson-lock@sina` removes GNOME's own lock-screen blur, so the wallpaper stays crisp without patching other extensions. The login screen wallpaper is set through `com.ubuntu.login-screen`, the key Ubuntu-based GDM really reads. |
 | **Blur Behind Every GTK 4 Window** | File pickers and other portal dialogs are blurred out of the box, and `crimson-lock@sina` adds each GTK 4 app to Blur my Shell the first time you focus it. |
 | **Crimson Lock Screen** | `crimson-lock@sina` brings the desktop look to the lock screen, where Conky cannot draw: **Matrix rain** in the same side corridors and a **CPU / RAM / disk / uptime** strip, built from St/Clutter actors inside the unlock dialog. The stock clock is restyled in **Orore** with a crimson glow and a glass password field. |
-| **One-Command Install & Rollback** | Idempotent `install.sh` with automatic backups, `--dry-run` preview, multi-distro package detection (`apt` / `dnf` / `pacman`), and clean `uninstall.sh`. |
+| **One-Command Install & Rollback** | `install.sh` keeps your own themes, configs and settings in `~/.local/state/crimson-matrix` before replacing anything, and `uninstall.sh` puts exactly those back, including the login screen and system files. `--dry-run` preview and `apt` / `dnf` / `pacman` detection. |
 
 ---
 
@@ -80,7 +80,7 @@ Works across **GTK3**, **GTK4 / Libadwaita**, **Mutter X11**, and **Flatpak** ap
 | GTK3, GTK4/Libadwaita (native & Flatpak), X11 apps, Qt/KDE apps | Automatic. Qt runs through XWayland so GNOME draws its title bar. |
 | Chrome, Brave | Turn on **Settings → Appearance → Use GTK**. |
 | VS Code | Set `"window.titleBarStyle": "native"`. |
-| Apps that paint their own title bar (Discord, Spotify, Claude, Antigravity…) | Not possible from outside the app. |
+| Apps that paint their own title bar (Discord, Spotify…) | Not possible from outside the app. |
 
 ### Clean Unblurred Lockscreen (`Super + L`)
 <p align="center">
@@ -95,12 +95,12 @@ Works across **GTK3**, **GTK4 / Libadwaita**, **Mutter X11**, and **Flatpak** ap
 | OS / Distro | Support Status | Notes |
 | :--- | :--- | :--- |
 | **Zorin OS 18** (Ubuntu 24.04 Noble) | ✅ **Fully Tested** | Includes `zorin-dash` translucent dock preset & `ZorinRed-Dark` fallback mode |
-| **Ubuntu 24.04 LTS** | ✅ **Supported** | Same GNOME Shell 46 stack; works with Dash to Dock / Ubuntu Dock |
-| **Pop!_OS / Debian / Linux Mint (GNOME)** | ⚠️ **Compatible** | Use `--skip-gdm` if not using `gdm3` |
-| **Fedora 40+ / Arch Linux (GNOME)** | ⚠️ **Experimental** | `install.sh` supports `dnf` & `pacman`; on **GNOME 47+**, `patch-bms-css.py` automatically preserves `-st-accent-*` variables |
+| **Ubuntu 24.04 LTS** | ☑️ **Should work, untested** | Same GNOME Shell 46 stack; works with Dash to Dock / Ubuntu Dock |
+| **Pop!_OS / Debian / Linux Mint (GNOME)** | ⚠️ **Untested** | Use `--skip-gdm` if not using `gdm3` |
+| **Fedora 40+ / Arch Linux (GNOME)** | ⚠️ **Experimental** | `install.sh` supports `dnf` & `pacman`; **GNOME 47+** is untested, and Crimson Lock does not load there |
 
 ### Required Tools & GNOME Extensions
-- **Desktop Environment:** GNOME Shell **46+** (Wayland or X11) — recommended resolution **1920×1080** (coordinates customizable for 1440p/4K)
+- **Desktop Environment:** GNOME Shell **46** (Wayland or X11); newer versions are untested and do not load the Crimson Lock extension — recommended resolution **1920×1080** (coordinates customizable for 1440p/4K)
 - **System Packages** *(auto-installed by `install.sh`)*:
   - `conky-all` (compiled with **Lua** & **Cairo** support)
   - `fonts-jetbrains-mono` and `fonts-inter`
@@ -210,8 +210,9 @@ Prefer doing everything step by step?
    ```
 5. **Install Conky HUD & Matrix rain:**
    ```bash
-   mkdir -p "$HOME/.conky/widgets" "$HOME/.config/conky/hacker_matrix" "$HOME/.config/autostart"
+   mkdir -p "$HOME/.conky/widgets/lua" "$HOME/.config/conky/hacker_matrix" "$HOME/.config/autostart"
    cp conky/widgets/*.conkyrc "$HOME/.conky/widgets/"
+   cp conky/widgets/lua/cores.lua "$HOME/.conky/widgets/lua/"
    cp conky/hacker_matrix/hacker_stream.lua "$HOME/.config/conky/hacker_matrix/"
    sed "s|__HOME__|$HOME|g" conky/hacker_matrix/conky.conf > "$HOME/.config/conky/hacker_matrix/conky.conf"
    cp conky/conky-startup.sh "$HOME/.conky/conky-startup.sh" && chmod +x "$HOME/.conky/conky-startup.sh"
@@ -289,6 +290,7 @@ wallpaper is unblurred.
   ```bash
   ./uninstall.sh
   ```
+  This brings back the files and settings you had before the first install, and only stops this project's Conky windows. If you installed with a version older than this rollback, themes it had already replaced cannot be recovered.
 
 ---
 
@@ -298,7 +300,7 @@ wallpaper is unblurred.
 crimson-matrix-gnome/
 ├── assets/                          # README preview screenshots (desktop, icons, lockscreen)
 ├── wallpaper/                       # Public cyber-red wallpaper (wallpaper.png)
-├── fonts/                           # Display fonts (Orore, Anurati, Sportrop, Laconic, Bebas Neue)
+├── fonts/                           # Display fonts (Orore, Sportrop, Laconic, Bebas Neue) + OFL.txt
 ├── themes/Colloid-Red-Dark/         # GTK3/4 & GNOME Shell red theme + login background
 ├── icons/
 │   ├── Glass-Squircle-Red/          # 9,068 scalable SVG icons (unique SVGs + symlinks)
@@ -322,10 +324,13 @@ crimson-matrix-gnome/
 ├── scripts/
 │   ├── crimson-guard.py             # Restores the look at login after updates
 │   ├── persist-root.sh              # Login wallpaper + apt hook (sudo)
+│   ├── rollback.sh                  # Saves and restores your own files & settings
+│   ├── test-rollback.sh             # Checks install + uninstall in a throwaway home
 │   ├── install-macos-controls.sh    # macOS window buttons for GTK, Qt & Flatpak
 │   └── wrap-missing-icons.py        # Universal Glass-Squircle-Red icon auto-wrapper & watcher
 ├── install.sh                       # One-command installer with backups & dry-run
 ├── uninstall.sh                     # Clean uninstaller & backup restorer
+├── LICENSES/                        # Full GPL-3.0 text
 ├── CREDITS.md                       # Upstream attributions & third-party licenses
 ├── CONTRIBUTING.md                  # Contribution guide
 └── LICENSE                          # MIT License (original assets & scripts)

@@ -8,7 +8,8 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP_DIR="$HOME/.config/crimson-matrix-backup-$(date +%Y%m%d-%H%M%S)"
+# shellcheck source=scripts/rollback.sh
+. "$REPO_DIR/scripts/rollback.sh"
 DRY_RUN=0
 SKIP_PACKAGES=0
 SKIP_GDM=0
@@ -57,15 +58,6 @@ warn() {
     printf "\033[1;33m[warning]\033[0m %s\n" "$1"
 }
 
-backup_if_exists() {
-    local target="$1"
-    if [ -e "$target" ]; then
-        local rel="${target#$HOME/}"
-        run_cmd mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
-        run_cmd cp -a "$target" "$BACKUP_DIR/$rel"
-    fi
-}
-
 echo ""
 echo "  ╔══════════════════════════════════════════════════════╗"
 echo "  ║           CRIMSON MATRIX GNOME INSTALLER            ║"
@@ -78,6 +70,10 @@ if ! command -v gnome-shell >/dev/null 2>&1; then
     warn "gnome-shell not found on PATH. This setup targets GNOME Shell 46+."
 else
     log "Detected $(gnome-shell --version) (session: ${DESKTOP_SESSION:-unknown})"
+    case "$(gnome-shell --version)" in
+        "GNOME Shell 46"*) ;;
+        *) warn "Only tested on GNOME Shell 46. The Crimson Lock extension will not load on other versions." ;;
+    esac
 fi
 
 # 2. Install system packages
@@ -125,6 +121,10 @@ if [ "$SKIP_PACKAGES" -eq 0 ]; then
     fi
 fi
 
+# 2b. Keep the user's own files and settings before anything replaces them
+log "Saving your current files and settings to $STATE..."
+run_cmd save_originals
+
 # 3. Wallpaper
 log "Installing wallpaper..."
 WP_DEST="$HOME/Pictures/crimson-matrix-wallpaper.png"
@@ -132,14 +132,9 @@ run_cmd mkdir -p "$HOME/Pictures"
 run_cmd cp "$REPO_DIR/wallpaper/wallpaper.png" "$WP_DEST"
 
 # 4. Custom fonts
-log "Installing custom display fonts (Orore, Anurati, Sportrop, Laconic, Bebas Neue)..."
+log "Installing custom display fonts (Orore, Sportrop, Laconic, Bebas Neue)..."
 run_cmd mkdir -p "$HOME/.local/share/fonts/crimson-matrix"
 run_cmd cp "$REPO_DIR"/fonts/* "$HOME/.local/share/fonts/crimson-matrix/"
-if [ "$SKIP_GDM" -eq 0 ]; then
-    run_cmd sudo mkdir -p /usr/local/share/fonts/crimson-matrix
-    run_cmd sudo cp "$REPO_DIR"/fonts/* /usr/local/share/fonts/crimson-matrix/
-    run_cmd sudo fc-cache -fv >/dev/null 2>&1 || true
-fi
 run_cmd fc-cache -fv "$HOME/.local/share/fonts" >/dev/null 2>&1 || true
 
 # 5. Theme, Icon Pack & Cursors
@@ -167,9 +162,7 @@ else
 fi
 
 # 7. GTK3 & GTK4 Translucency CSS + theme-independent macOS Traffic-Light Controls
-log "Installing GTK3/GTK4 frosted glass CSS & macOS window controls (with backup to $BACKUP_DIR)..."
-backup_if_exists "$HOME/.config/gtk-3.0/gtk.css"
-backup_if_exists "$HOME/.config/gtk-4.0/gtk.css"
+log "Installing GTK3/GTK4 frosted glass CSS & macOS window controls..."
 run_cmd mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
 if [ "$DRY_RUN" -eq 1 ]; then
     echo "[DRY-RUN] Template __HOME__ -> $HOME in gtk-3.0/gtk.css and copy gtk-4.0/gtk.css"
@@ -181,11 +174,9 @@ run_cmd "$REPO_DIR/scripts/install-macos-controls.sh"
 
 # 8. Conky HUD & Live Hacker Matrix Stream
 log "Installing Conky HUD widgets and Ruby-Red Matrix rain..."
-backup_if_exists "$HOME/.conky/conky-startup.sh"
-backup_if_exists "$HOME/.config/conky/hacker_matrix/conky.conf"
-backup_if_exists "$HOME/.config/autostart/conky.desktop"
-run_cmd mkdir -p "$HOME/.conky/widgets" "$HOME/.config/conky/hacker_matrix" "$HOME/.config/autostart"
+run_cmd mkdir -p "$HOME/.conky/widgets/lua" "$HOME/.config/conky/hacker_matrix" "$HOME/.config/autostart"
 run_cmd cp "$REPO_DIR"/conky/widgets/*.conkyrc "$HOME/.conky/widgets/"
+run_cmd cp "$REPO_DIR/conky/widgets/lua/cores.lua" "$HOME/.conky/widgets/lua/"
 run_cmd cp "$REPO_DIR/conky/hacker_matrix/hacker_stream.lua" "$HOME/.config/conky/hacker_matrix/"
 run_cmd cp "$REPO_DIR/conky/conky-startup.sh" "$HOME/.conky/conky-startup.sh"
 run_cmd chmod +x "$HOME/.conky/conky-startup.sh"
@@ -289,7 +280,5 @@ fi
 
 echo ""
 log "Done! Log out and back in once for all GTK/Shell/GDM changes to fully settle."
-if [ -d "$BACKUP_DIR" ]; then
-    log "Previous configs backed up to: $BACKUP_DIR"
-fi
+log "Your previous files and settings are kept in $STATE; ./uninstall.sh puts them back."
 echo ""

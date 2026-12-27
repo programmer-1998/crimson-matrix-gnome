@@ -9,16 +9,32 @@ ROOT="${CRIMSON_ROOT:-}"   # tests point this at a scratch directory
 REAPPLY="$ROOT/usr/local/sbin/crimson-matrix-reapply"
 HOOK="$ROOT/etc/apt/apt.conf.d/99crimson-matrix"
 GREETER="$ROOT/usr/share/gdm/dconf/95-crimson-matrix"
+SAVED="$ROOT/var/lib/crimson-matrix"   # stock copies of the files the hook edits
 LOGIN_BG=/usr/share/backgrounds/crimson-matrix-login.png
 
 if [ "${1:-}" = "--remove" ]; then
     rm -f "$REAPPLY" "$HOOK" "$GREETER" "$ROOT$LOGIN_BG"
-    echo "Removed. zorin.json and user-theme return to stock with their next package update."
+    rm -rf "$ROOT/usr/local/share/fonts/crimson-matrix"
+    if [ -d "$SAVED" ]; then
+        cp -a "$SAVED/usr" "$ROOT/"
+        rm -rf "$SAVED"
+    else
+        echo "No saved originals. To get the stock files back:"
+        echo "  sudo apt install --reinstall zorin-desktop-session gnome-shell-extensions"
+    fi
+    echo "Removed. The stock login screen returns after the next reboot."
     exit 0
 fi
 [ -f "${1:-}" ] || { echo "Usage: sudo $0 WALLPAPER | --remove" >&2; exit 1; }
 
 install -Dm644 "$1" "$ROOT$LOGIN_BG"
+
+# The login screen cannot read fonts from a home directory
+FONTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../fonts"
+if [ -d "$FONTS" ]; then
+    install -d "$ROOT/usr/local/share/fonts/crimson-matrix"
+    install -m644 "$FONTS"/* "$ROOT/usr/local/share/fonts/crimson-matrix/"
+fi
 
 # Ubuntu-based GDM reads its background from com.ubuntu.login-screen and ignores
 # org.gnome.desktop.background. GDM compiles this folder on every start, and no
@@ -35,9 +51,10 @@ install -d "$(dirname "$REAPPLY")"
 cat > "$REAPPLY" <<'PY'
 #!/usr/bin/python3
 """Re-apply Crimson Matrix edits to files that package updates overwrite."""
-import json, os, sys
+import json, os, shutil, sys
 
-SHELL = (sys.argv[1] if len(sys.argv) > 1 else "") + "/usr/share/gnome-shell/"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else ""
+SHELL = ROOT + "/usr/share/gnome-shell/"
 RED = "theme/ZorinRed-Dark/gnome-shell-theme.gresource"
 
 
@@ -47,6 +64,10 @@ def edit(path, change):
     with open(path) as f:
         data = json.load(f)
     if change(data):
+        # Not edited yet, so this is the package's own version: keep it for --remove
+        stock = ROOT + "/var/lib/crimson-matrix" + path[len(ROOT):]
+        os.makedirs(os.path.dirname(stock), exist_ok=True)
+        shutil.copy2(path, stock)
         with open(path + ".cmg-new", "w") as f:
             json.dump(data, f, indent=2)
         os.replace(path + ".cmg-new", path)

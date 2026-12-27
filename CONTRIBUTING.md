@@ -17,4 +17,6 @@ Contributions are warmly welcome!
 
 ## Ground Rules
 - Never commit personal paths (`/home/<user>`), personal tokens, passwords, or private wallpapers.
+- Run `scripts/test-rollback.sh` after changing the installer. New files or settings it writes belong in `scripts/rollback.sh`.
+- Only add fonts, icons or images whose license allows redistribution, and list them in `CREDITS.md`.
 - Keep `install.sh` and `uninstall.sh` idempotent and safe (`set -euo pipefail`, backups before overwriting).

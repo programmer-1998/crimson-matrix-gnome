@@ -18,8 +18,8 @@ if [ "${CONKY_SKIP_DELAY:-0}" != "1" ]; then
     sleep 8
 fi
 
-# Clean up any previous instances cleanly
-killall -q conky 2>/dev/null || true
+# Clean up this project's previous instances, and leave other Conky setups alone
+pkill -u "$(id -u)" -f "^conky -c $HOME/(\.conky/widgets|\.config/conky/hacker_matrix)/" || true
 sleep 0.5
 
 # 1. Start background Matrix code rain first (anchors bottom of DESKTOP stack)

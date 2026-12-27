@@ -6,6 +6,9 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+STATE="$HOME/.local/state/crimson-matrix"
+mkdir -p "$STATE"
+
 case "${1:-}" in
     ""|--left) ;;
     *)
@@ -45,7 +48,12 @@ if command -v flatpak >/dev/null 2>&1; then
         --filesystem=~/.themes:ro
     flatpak list --app --columns=application,runtime | while read -r app runtime; do
         case "$runtime" in
-            org.kde.*) flatpak override --user --nosocket=wayland "$app" ;;
+            org.kde.*)
+                if flatpak info --show-permissions "$app" | grep -q '^sockets=.*[=;]wayland;'; then
+                    flatpak override --user --nosocket=wayland "$app"
+                    echo "$app" >> "$STATE/flatpak-x11"   # uninstall.sh undoes exactly these
+                fi
+                ;;
         esac
     done
 fi

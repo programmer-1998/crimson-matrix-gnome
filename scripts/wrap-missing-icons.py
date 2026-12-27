@@ -424,11 +424,16 @@ def main() -> None:
             (out_apps / f"{safe_key}.svg").write_text(svg_text, encoding="utf-8")
             if is_abs and args.rewrite_desktop:
                 user_desktop = Path.home() / ".local/share/applications" / desktop_path.name
-                if not desktop_path.resolve() == user_desktop.resolve():
+                if not user_desktop.exists():
                     user_desktop.parent.mkdir(parents=True, exist_ok=True)
                     content = desktop_path.read_text(encoding="utf-8", errors="ignore")
                     content = re.sub(r"^Icon=.*$", f"Icon={safe_key}", content, flags=re.MULTILINE)
                     user_desktop.write_text(content, encoding="utf-8")
+                    # uninstall.sh deletes the launchers listed here
+                    record = Path.home() / ".local/state/crimson-matrix/launchers"
+                    record.parent.mkdir(parents=True, exist_ok=True)
+                    with record.open("a", encoding="utf-8") as f:
+                        f.write(f"{user_desktop}\n")
             print(f"[{kind:8s}] {app_name} -> {safe_key}.svg")
 
         if kind == "wrapped":

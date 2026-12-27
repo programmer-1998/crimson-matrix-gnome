@@ -24,11 +24,11 @@ draw_graph_borders no
 default_shade_color FF0000
 override_utf8_locale yes
 use_xft yes
-xftfont Anurati:size=10
+xftfont Anurati,Sportrop:size=10
 xftalpha 1
 uppercase yes
 default_color D6D5D4
 #E87E3C
 own_window_colour 000000
 TEXT
-${font Anurati:size=50}${color FF0000}${time %A}
+${font Anurati,Sportrop:size=50}${color FF0000}${time %A}

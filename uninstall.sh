@@ -1,87 +1,79 @@
 #!/usr/bin/env bash
 # Crimson Matrix GNOME — Clean Uninstaller
+# Removes what install.sh recorded and puts back the files and settings it replaced.
 set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/rollback.sh
+. "$REPO_DIR/scripts/rollback.sh"
 
 log() { printf "\033[1;31m[crimson-matrix]\033[0m %s\n" "$1"; }
 
-log "Stopping Conky widgets & Matrix rain..."
-killall -q conky 2>/dev/null || true
-rm -f "$HOME/.config/autostart/conky.desktop"
+if [ ! -e "$STATE/manifest" ]; then
+    mkdir -p "$STATE/original"
+    adopt_old_install
+    if [ ! -e "$STATE/manifest" ]; then
+        log "No install record in $STATE, so there is nothing to roll back."
+        exit 1
+    fi
+fi
 
-log "Disabling icon auto-wrapper watcher (if installed)..."
+log "Stopping this project's Conky widgets & Matrix rain..."
+stop_conky
+
+log "Disabling the login guard and icon watcher..."
+systemctl --user disable crimson-guard.service 2>/dev/null || true
 systemctl --user disable --now crimson-icon-wrapper.path 2>/dev/null || true
 rm -f "$HOME/.config/systemd/user/crimson-icon-wrapper.path" "$HOME/.config/systemd/user/crimson-icon-wrapper.service"
-systemctl --user daemon-reload 2>/dev/null || true
 
-log "Restoring Blur my Shell backups (if present)..."
+log "Restoring Blur my Shell's own files..."
 BMS_DIR="$HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx"
-if [ -f "$BMS_DIR/stylesheet.css.cmg-bak" ]; then
-    mv "$BMS_DIR/stylesheet.css.cmg-bak" "$BMS_DIR/stylesheet.css"
-fi
-if [ -f "$BMS_DIR/components/lockscreen.js.cmg-bak" ]; then
-    mv "$BMS_DIR/components/lockscreen.js.cmg-bak" "$BMS_DIR/components/lockscreen.js"
-fi
+for file in stylesheet.css components/lockscreen.js; do
+    if [ -f "$BMS_DIR/$file.cmg-bak" ]; then
+        mv "$BMS_DIR/$file.cmg-bak" "$BMS_DIR/$file"
+    fi
+done
 
-log "Removing the login guard..."
-systemctl --user disable crimson-guard.service 2>/dev/null || true
-rm -f "$HOME/.config/systemd/user/crimson-guard.service"
-rm -rf "$HOME/.local/share/crimson-matrix"
-
-log "Removing Crimson Lock lock-screen extension..."
-rm -rf "$HOME/.local/share/gnome-shell/extensions/crimson-lock@sina"
 CUR=$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo "[]")
 case "$CUR" in
     *crimson-lock@sina*)
         python3 - "$CUR" <<'PYEOF' || true
 import ast, subprocess, sys
-cur = sys.argv[1]
-lst = ast.literal_eval(cur) if cur.strip().startswith('[') else []
-lst = [x for x in lst if x != 'crimson-lock@sina']
-subprocess.run(['gsettings', 'set', 'org.gnome.shell', 'enabled-extensions',
-                '[' + ', '.join("'%s'" % x for x in lst) + ']'], check=True)
+lst = [x for x in ast.literal_eval(sys.argv[1]) if x != 'crimson-lock@sina']
+action = ['set', 'org.gnome.shell', 'enabled-extensions', str(lst)] if lst else ['reset', 'org.gnome.shell', 'enabled-extensions']
+subprocess.run(['gsettings', *action], check=True)
 PYEOF
         ;;
 esac
 
-log "Resetting GTK/GNOME theme keys to defaults..."
-gsettings reset org.gnome.desktop.interface gtk-theme || true
-gsettings reset org.gnome.desktop.interface icon-theme || true
-gsettings reset org.gnome.desktop.interface cursor-theme || true
-if gsettings list-schemas | grep -q org.gnome.shell.extensions.user-theme; then
-    gsettings reset org.gnome.shell.extensions.user-theme name || true
-fi
-
-# Restore most recent config backup if available
-LATEST_BAK="$(ls -1dt "$HOME"/.config/crimson-matrix-backup-* 2>/dev/null | head -n 1 || true)"
-if [ -n "$LATEST_BAK" ]; then
-    log "Restoring backed up GTK/Conky configs from $LATEST_BAK..."
-    cp -a "$LATEST_BAK"/. "$HOME/"
-else
-    rm -f "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
-fi
-rm -rf "$HOME/.config/gtk-3.0/macos-controls" "$HOME/.config/gtk-3.0/macos-window-controls.css" \
-       "$HOME/.config/gtk-4.0/macos-controls" "$HOME/.config/gtk-4.0/macos-window-controls.css"
-
-rm -f "$HOME/.config/environment.d/60-crimson-qt.conf"
 if command -v flatpak >/dev/null 2>&1; then
-    flatpak override --user --nofilesystem=xdg-config/gtk-3.0 --nofilesystem=xdg-config/gtk-4.0 --nofilesystem=~/.themes || true
-    flatpak list --app --columns=application,runtime | while read -r app runtime; do
-        case "$runtime" in
-            org.kde.*) flatpak override --user --socket=wayland "$app" || true ;;
-        esac
-    done
+    log "Removing this project's Flatpak overrides..."
+    OVERRIDES="$HOME/.local/share/flatpak/overrides"
+    if [ -f "$OVERRIDES/global" ]; then
+        sed -i '/^filesystems=/{s#xdg-config/gtk-[34]\.0:ro;##g;s#~/\.themes:ro;##}' "$OVERRIDES/global"
+    fi
+    if [ -f "$STATE/flatpak-x11" ]; then
+        while read -r app; do
+            [ -f "$OVERRIDES/$app" ] && sed -i '/^sockets=/s/!wayland;//' "$OVERRIDES/$app"
+        done < "$STATE/flatpak-x11"
+    fi
 fi
 
-log "Removing installed theme, icon pack, cursors, fonts, and Conky files..."
-rm -rf "$HOME/.themes/Colloid-Red-Dark" \
-       "$HOME/.local/share/icons/Glass-Squircle-Red" \
-       "$HOME/.icons/Layan-white-cursors" \
-       "$HOME/.local/share/fonts/crimson-matrix" \
-       "$HOME/.config/conky/hacker_matrix" \
-       "$HOME/.conky/widgets" \
-       "$HOME/.conky/conky-startup.sh" \
-       "$HOME/Pictures/crimson-matrix-wallpaper.png"
+log "Removing launchers that pointed to the themed icons..."
+if [ -f "$STATE/launchers" ]; then
+    while read -r launcher; do rm -f "$launcher"; done < "$STATE/launchers"
+fi
 
-fc-cache -fv "$HOME/.local/share/fonts" >/dev/null 2>&1 || true
+log "Putting your previous files and settings back..."
+restore_originals
+systemctl --user daemon-reload 2>/dev/null || true
+fc-cache -f "$HOME/.local/share/fonts" >/dev/null 2>&1 || true
 
-log "Done! To undo the system part too: sudo ./scripts/persist-root.sh --remove"
+if [ -e /usr/local/sbin/crimson-matrix-reapply ]; then
+    log "Rolling back the login screen and system files (needs sudo)..."
+    sudo "$REPO_DIR/scripts/persist-root.sh" --remove
+fi
+
+mv "$STATE" "$STATE.removed-$(date +%Y%m%d-%H%M%S)"
+log "Done! Your original files are also kept in $(dirname "$STATE")/crimson-matrix.removed-*."
+log "Log out and back in to finish."
