@@ -33,5 +33,5 @@ use_spacer = 'yes',
 minimum_width = 500, minimum_height = 500,
 };
 conky.text = [[
-${voffset 10}${color EAEAEA}${font Orore:pixelsize=80}${time %H:%M}${font}${voffset -33}${offset 10}${color FF0000}${font Orore:pixelsize=40}${time %d}${color FF0000}${font Anurati:pixelsize=20}${exec date +%B | tr '[:lower:]' '[:upper:]'}
+${voffset 10}${color EAEAEA}${font Orore:pixelsize=80}${time %H:%M}${font}${voffset -33}${offset 10}${color FF0000}${font Orore:pixelsize=40}${time %d}${color FF0000}${font Anurati,Sportrop:pixelsize=20}${exec date +%B | tr '[:lower:]' '[:upper:]'}
 ]];

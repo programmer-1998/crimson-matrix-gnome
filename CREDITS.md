@@ -16,7 +16,7 @@
 
 The full GPL-3.0 text is in [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). It covers the theme, the cursors, the Blur my Shell stylesheet and every icon derived from Tela-circle.
 
-**Anurati** (the weekday lettering in the previews) is free for personal use only, so it is not shipped here. If your use allows it, install it yourself from its author, Emmeran Richard; the weekday widget picks it up, and uses Sportrop otherwise.
+**Anurati** (the weekday and month lettering in the previews) is free for personal use only, so it is not shipped here. If your use allows it, install it yourself from its author, Emmeran Richard; the widgets pick it up, and use Sportrop otherwise.
 
 App names and logos in the icon pack are trademarks of their owners and are used only to identify those apps. CC0 or GPL terms on the artwork do not grant trademark rights.
 
