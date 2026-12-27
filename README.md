@@ -91,39 +91,90 @@ Works across **GTK3**, **GTK4 / Libadwaita**, **Mutter X11**, and **Flatpak** ap
 
 ## 📋 Requirements & Supported OS
 
-### Operating Systems
-| OS / Distro | Support Status | Notes |
-| :--- | :--- | :--- |
-| **Zorin OS 18** (Ubuntu 24.04 Noble) | ✅ **Fully Tested** | Includes `zorin-dash` translucent dock preset & `ZorinRed-Dark` fallback mode |
-| **Ubuntu 24.04 LTS** | ☑️ **Should work, untested** | Same GNOME Shell 46 stack; works with Dash to Dock / Ubuntu Dock |
-| **Pop!_OS / Debian / Linux Mint (GNOME)** | ⚠️ **Untested** | Use `--skip-gdm` if not using `gdm3` |
-| **Fedora 40+ / Arch Linux (GNOME)** | ⚠️ **Experimental** | `install.sh` supports `dnf` & `pacman`; **GNOME 47+** is untested, and Crimson Lock does not load there |
+**In short:** this is a makeover for the **GNOME desktop on Linux**. It does not work on Windows or macOS. It changes how your desktop looks; your documents and apps are not touched.
 
-### Required Tools & GNOME Extensions
-- **Desktop Environment:** GNOME Shell **46** (Wayland or X11); newer versions are untested and do not load the Crimson Lock extension — recommended resolution **1920×1080** (coordinates customizable for 1440p/4K)
-- **System Packages** *(auto-installed by `install.sh`)*:
-  - `conky-all` (compiled with **Lua** & **Cairo** support)
-  - `fonts-jetbrains-mono` and `fonts-inter`
-  - `dconf-cli` & `gtk-update-icon-cache`
-  - `python3-pil`, `python3-numpy`, `librsvg2-bin` *(for the icon auto-wrapper)*
-  - `lm-sensors` *(for CPU/core temperatures in `cpu4cores.conkyrc`)*
-- **GNOME Shell Extensions** *(install via [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) or browser)*:
-  - **[User Themes](https://extensions.gnome.org/extension/19/user-theme/)** (`user-theme@gnome-shell-extensions.gcampax.github.com`)
-  - **[Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/)** (`blur-my-shell@aunetx`)
+### Will it work on my computer?
+
+Open the **Terminal** app, paste this line and press Enter:
+
+```bash
+gnome-shell --version
+```
+
+- `GNOME Shell 46.x`: this is the tested version, go ahead.
+- Another number: most of it may work, but nobody has tested it, and the lock-screen extension will not load.
+- `command not found`: you are not using GNOME (for example KDE, XFCE or Cinnamon), so this project is not for you.
+
+### Operating systems
+| System | Status | Notes |
+| :--- | :--- | :--- |
+| **Zorin OS 18** | ✅ **Tested** | The system this was built on. Also styles the Zorin dock |
+| **Ubuntu 24.04 LTS** | ☑️ **Should work, untested** | Same GNOME 46 as Zorin OS 18 |
+| **Debian, Pop!_OS or Linux Mint with GNOME** | ⚠️ **Untested** | Add `--skip-gdm` if your login screen is not GDM |
+| **Fedora, Arch Linux** | ⚠️ **Experimental** | The installer knows `dnf` and `pacman`, but these ship newer GNOME versions |
+| **KDE, XFCE, Cinnamon, Windows, macOS** | ❌ **Not supported** | |
+
+### Hardware
+There is no official minimum, because it was only measured on one PC. If GNOME already runs smoothly for you, this should too.
+
+| | What you need | Measured on the test PC (Intel i5-14400, built-in Intel graphics) |
+| :--- | :--- | :--- |
+| **Processor** | Any 64-bit Intel/AMD chip that runs GNOME comfortably | Matrix rain: about 4% of one core, all the time |
+| **Memory** | What your system asks for ([Ubuntu: 6 GB](https://ubuntu.com/download/desktop), [Zorin OS: 2 GB](https://help.zorin.com/docs/getting-started/system-requirements/)) | All 7 Conky windows together: about 40 MB |
+| **Graphics** | No separate graphics card needed | The blur effects use some GPU power, so very old graphics may feel slower |
+| **Free disk space** | About 300 MB | Download, installed files and system packages |
+| **Screen** | **1920×1080 at 100% scaling** | On smaller screens the bottom widgets fall off the edge. Other sizes need [manual changes](#-customization) |
+
+ARM computers, several monitors and scaling above 100% are untested. On a laptop the animation uses a little battery; see [Troubleshooting](#-troubleshooting) to slow it down or turn it off.
+
+### What gets installed
+You only install the two GNOME extensions below yourself. `install.sh` adds the rest:
+
+| Tool | Why it is needed |
+| :--- | :--- |
+| `conky-all` (`conky` on Fedora/Arch) | Draws the Matrix rain, clock and system widgets |
+| JetBrains Mono, Inter | Fonts for the terminal and the interface |
+| `dconf-cli` | Saves and applies GNOME settings |
+| `python3-pil`, `python3-numpy`, `librsvg2-bin`, `gtk-update-icon-cache` | Make red icons for apps that have none |
+| `lm-sensors` | Reads the CPU temperature |
+| `x11-utils` | Lets the widgets wait until the desktop is ready |
+| `gnome-shell-extensions` | Provides the User Themes extension |
 
 ---
 
 ## 🚀 Quick Install
 
-1. **Install the two GNOME extensions first** (`User Themes` and `Blur my Shell`) via Extension Manager or GNOME Extensions.
-2. **Clone and run the installer:**
-   ```bash
-   git clone https://github.com/programmer-1998/crimson-matrix-gnome.git
-   cd crimson-matrix-gnome
-   chmod +x install.sh uninstall.sh
-   ./install.sh
-   ```
-3. **Log out and back in once** so GTK3/4 translucency, GNOME Shell CSS, custom fonts, and Conky autostart settle cleanly.
+You need an internet connection and your computer's password. It takes a few minutes. Before changing anything, the installer saves your current look, so you can [go back](#-troubleshooting) later.
+
+**Step 1. Install Git and Extension Manager** (Ubuntu / Zorin OS / Debian). In the Terminal:
+```bash
+sudo apt install -y git gnome-shell-extension-manager
+```
+It asks for your password. Nothing appears while you type it; that is normal. Press Enter when done.
+
+**Step 2. Add the two extensions.** Open the app called **Extension Manager**, go to **Browse**, then search for and install:
+- [User Themes](https://extensions.gnome.org/extension/19/user-theme/)
+- [Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/)
+
+If one is already under **Installed**, just make sure it is switched on.
+
+**Step 3. Download and install.** Run these lines one at a time:
+```bash
+git clone https://github.com/programmer-1998/crimson-matrix-gnome.git
+```
+```bash
+cd crimson-matrix-gnome
+```
+```bash
+./install.sh
+```
+Do **not** put `sudo` in front of `./install.sh`. It asks for the password itself when it needs it. To see what it would do without changing anything, run `./install.sh --dry-run` first.
+
+**Step 4. Restart the computer.** A restart is needed to see the new login screen; for everything else, logging out and back in is enough.
+
+**What you should see:** about 20 seconds after login, red code falling on both sides of the wallpaper, a clock and system widgets, red icons, and red/yellow/green window buttons. If something is missing, see [Troubleshooting](#-troubleshooting).
+
+Keep the `crimson-matrix-gnome` folder: you need it to uninstall.
 
 ### Installer Flags
 | Flag | Description |
@@ -184,7 +235,7 @@ Prefer doing everything step by step?
    ```bash
    sudo apt update
    sudo apt install -y conky-all fonts-jetbrains-mono fonts-inter dconf-cli \
-       gnome-shell-extensions python3-pil python3-numpy librsvg2-bin lm-sensors gtk-update-icon-cache
+       gnome-shell-extensions python3-pil python3-numpy librsvg2-bin lm-sensors gtk-update-icon-cache x11-utils
    ```
 2. **Copy wallpaper & fonts:**
    ```bash
@@ -286,7 +337,13 @@ wallpaper is unblurred.
   python3 scripts/wrap-missing-icons.py --rewrite-desktop
   ```
   then log out and back in.
-- **Uninstall completely:**
+- **The installer says "Blur my Shell extension not found":**  
+  Do step 2 of [Quick Install](#-quick-install), then run `./install.sh --skip-packages --skip-gdm`.
+- **The widgets are off-screen or in the wrong place:**  
+  They are placed for a 1920×1080 screen at 100% scaling. Check **Settings → Displays**, or move them as described in [Customization](#-customization).
+- **The Matrix animation uses too much battery or CPU:**  
+  In `~/.config/conky/hacker_matrix/conky.conf`, raise `update_interval` from `0.04` to `0.1` for a slower animation. To turn it off, rename that file to `conky.conf.off`. Then log out and back in.
+- **Uninstall and get your old look back** (run it inside the `crimson-matrix-gnome` folder, then restart):
   ```bash
   ./uninstall.sh
   ```

@@ -67,7 +67,7 @@ echo ""
 
 # 1. Check desktop environment
 if ! command -v gnome-shell >/dev/null 2>&1; then
-    warn "gnome-shell not found on PATH. This setup targets GNOME Shell 46+."
+    warn "gnome-shell not found on PATH. This setup only works on the GNOME desktop."
 else
     log "Detected $(gnome-shell --version) (session: ${DESKTOP_SESSION:-unknown})"
     case "$(gnome-shell --version)" in
@@ -91,6 +91,7 @@ if [ "$SKIP_PACKAGES" -eq 0 ]; then
             python3-numpy \
             librsvg2-bin \
             lm-sensors \
+            x11-utils \
             gtk-update-icon-cache
     elif command -v dnf >/dev/null 2>&1; then
         run_cmd sudo dnf install -y \
@@ -103,6 +104,7 @@ if [ "$SKIP_PACKAGES" -eq 0 ]; then
             python3-numpy \
             librsvg2-tools \
             lm_sensors \
+            xdpyinfo \
             gtk-update-icon-cache
     elif command -v pacman >/dev/null 2>&1; then
         run_cmd sudo pacman -S --needed --noconfirm \
@@ -115,6 +117,7 @@ if [ "$SKIP_PACKAGES" -eq 0 ]; then
             python-numpy \
             librsvg \
             lm_sensors \
+            xorg-xdpyinfo \
             gtk-update-icon-cache
     else
         warn "Unsupported package manager. Install conky (with Lua/Cairo), JetBrains Mono, Inter, dconf, python3-pil, python3-numpy, and librsvg manually."
